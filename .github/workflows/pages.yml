@@ -1,5 +1,5 @@
-# Deploys the repo contents (the built Folkbox site) to GitHub Pages on every push to main.
-# Source of truth is the folkbox repo (greenjon/folkbox): scripts/publish_site.sh builds the site and pushes it here.
+# Deploys this repo (a built project site) to GitHub Pages on every push to main.
+# Written by greenjon-web's kit/publish_site.sh: edit it there, not here.
 name: Deploy site
 
 on:
@@ -12,21 +12,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+    uses: greenjon/greenjon-web/.github/workflows/pages.yml@main

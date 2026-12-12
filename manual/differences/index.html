@@ -1289,10 +1289,57 @@ Anything new goes here in the same change that introduces it.</p>
   12- or 24-hour as the phone is set (Folkbox has no Time Format setting).</p>
 </li>
 <li>
-<p><strong>Theme engine.</strong> Folkbox draws its own cabbiev2-style menus and lists;
-  Rockbox themes reach only the While Playing Screen (below). Status bar
-  skins (<code>.sbs</code>), the UI viewport and <code>iconset:</code> aren't drawn yet.</p>
+<p><strong>Theme engine.</strong> Folkbox draws its own cabbiev2-style menus and lists.
+  With a Rockbox skin as the While Playing Screen (below), the space above
+  the click wheel is that theme's virtual screen: its status bar (<code>.sbs</code>,
+  or Rockbox's inbuilt bar from the Status Bar and UI viewport settings)
+  is drawn there, and the menus and lists go in its UI viewport. List
+  lines are drawn as Rockbox draws them, in the viewport's font and
+  colours, the line selector and the <code>iconset:</code> (Rockbox's inbuilt icons
+  for <code>-</code>), at the theme's pixels; the line height is Rockbox's touchscreen
+  one (Line Padding Auto: a third of an inch). Differences: a long
+  selected line is cut off rather than scrolled; a line with a second line
+  (Now Playing's track, Track Info's label and value) draws both in one
+  item; the scroll bar and the screens that aren't lists (the While
+  Playing Screen's own layouts, dialogs, the Pitch and EQ screens) are
+  still Folkbox's. Folkbox's list icons stand for Rockbox's nearest
+  (folder, audio, playlist, wrench for submenus and config files, the
+  menu-setting icon for other items), not each menu item's own. The title
+  is the list's first line with the screen's menu icon, and tapping it goes
+  back, as in Rockbox; the title bar's other buttons (▶, the Playlists
+  context button) aren't there. When the status bar shows the screen's
+  title (<code>%Lt</code>), there's no title line; Back, the wheel's Menu key and the
+  theme's touch regions remain.</p>
 </li>
+<li><strong>Theme-drawn list items (<code>%Lb</code>).</strong> A status bar that draws list items
+  with its labelled viewports draws Folkbox's list lines, as Rockbox's
+  skinned lists do. Differences: <code>%LT</code> and <code>%LI</code> give only the item's own
+  text and icon (a neighbour's, <code>%LT(-1)</code> and the like, gives nothing,
+  since a line doesn't know the others); a tiled list (<code>%Lb(…, tile)</code>)
+  has its items one to a line rather than in a grid; <code>%LR</code> is the item's
+  place in the list rather than its line on the screen; the <code>%LB</code> scroll
+  bar isn't drawn (Folkbox's own is). Items are drawn once, not redrawn
+  for scrolling text. <code>%Li</code> gives the icon Rockbox's matching
+  menu has, by screen. <code>%cs</code> gives the screen as Rockbox's nearest one.</li>
+<li><strong>Theme-drawn Quick Screen (<code>%QT</code>).</strong> A status bar with <code>%QT</code> draws the
+  Quick Screen itself, as in Rockbox: Folkbox draws nothing over it, taps
+  that miss the status bar's touch regions change items by where they land
+  on the theme's screen, and the wheel works as usual. An item with no
+  setting reads "ERR", as in Rockbox. For TalkBack, the four items are
+  still there, unseen, where Folkbox would draw them.</li>
+<li><strong>Splashes and Yes/No in a theme.</strong> Messages Rockbox shows as a splash
+  are Android toasts, except with a theme on: then, while Folkbox is in
+  front, they're Rockbox's splash box (the UI viewport's font and colours,
+  bordered, centred; over the whole screen on the While Playing Screen),
+  for two seconds or three and a half for longer ones, rather than until
+  the next screen update. A Yes/No question's message lines are the
+  theme's text too; Yes and No are list lines to tap, as elsewhere.</li>
+<li><strong>Pitch and the Graphical EQ in a theme.</strong> As in Rockbox, they turn the
+  theme off: the whole theme screen, no status bar, title or backdrop, in
+  the Foreground and Background colours and the UI font. Back or the
+  wheel's Menu leaves the EQ. Folkbox's extras stay, in the theme's
+  colours: the EQ's step buttons, and each band's line being tappable.
+  The pitch screen's small arrow icons aren't drawn.</li>
 <li><strong>Theme packages.</strong> Theme Settings › Browse Theme Files › Install Theme
   Package… takes a Rockbox theme <code>.zip</code> and unpacks its <code>.rockbox/</code> folder
   into the app's own storage, keeping Rockbox's paths (<code>/.rockbox/wps/…</code>).
@@ -1410,8 +1457,16 @@ Anything new goes here in the same change that introduces it.</p>
   backdrop, its file name or its viewports), scaled up by a whole number
   to fill the space above the click wheel, or the screen without it.
   Rockbox's own skin parser reads the file. Differences:</li>
-<li>There's no status bar: <code>%wd</code> / <code>%we</code> are accepted, and the default
-    viewport is the whole virtual screen.</li>
+<li>With the status bar showing on the While Playing Screen (<code>%we</code>, or the
+    Status Bar setting when the skin has neither <code>%we</code> nor <code>%wd</code>), the skin
+    draws over it, and its default viewport is the whole virtual screen,
+    where Rockbox makes it the UI viewport.</li>
+<li>A skin without <code>%X</code>, or with <code>%X(d)</code>, shows the theme's <code>backdrop:</code>,
+    as Rockbox does.</li>
+<li>Rockbox's inbuilt status bar (<code>%wi</code>) shows battery, plug, volume, play
+    state, repeat, shuffle, the skin's touch lock and the clock; the
+    volume is the phone's, put on Rockbox's -74…+6 dB scale, and a
+    charging battery doesn't animate.</li>
 <li><code>%Sx</code> gives the English text for strings outside Rockbox's settings
     table.</li>
 <li>A skin saved with Windows line ends (CR LF) draws its lines without
@@ -1490,8 +1545,9 @@ Anything new goes here in the same change that introduces it.</p>
   the path can be tapped to go back up to it. With Current Directory Only,
   tapping the folder's name lists the folders above it to jump to.</li>
 <li><strong>Status Bar.</strong> Rockbox's status bar shows battery, volume and play
-  state icons. Folkbox has Android's for that, and uses the Status Bar
-  setting to place a mini-player instead: a strip with a progress line,
+  state icons. With a Rockbox theme on, the setting places that bar, as in
+  Rockbox (see Theme engine). Otherwise Folkbox has Android's for that, and
+  uses the Status Bar setting to place a mini-player instead: a strip with a progress line,
   album art, title, artist and play/pause (hold: stop). Tapping it, or
   swiping from it into the screen, opens the While Playing Screen. It is
   hidden on screens that already show the track (While Playing Screen,

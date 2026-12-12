@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://folkbox.greenjon.com/sitemap.xml

@@ -1,0 +1,1209 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use Folkbox, the Android music player built on Rockbox's codecs, sound processing and settings.">
+      
+      
+      
+        <link rel="canonical" href="https://folkbox.greenjon.com/manual/05-playlists-and-bookmarks/">
+      
+      
+        <link rel="prev" href="../04-while-playing-screen/">
+      
+      
+        <link rel="next" href="../06-database/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>5. Playlists and bookmarks - Folkbox Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/manual.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-playlists-and-bookmarks" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-header__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folkbox Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Playlists and bookmarks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-nav__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    Folkbox Manual
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-while-playing-screen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The While Playing Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Playlists and bookmarks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Playlists and bookmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-current-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The current playlist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The current playlist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-whats-playing-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing what's playing next
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-playlist-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The playlist viewer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The playlist viewer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sorting-the-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sorting the playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved playlists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saved playlists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-playlist-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Playlist Catalogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-the-current-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving the current playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-to-a-saved-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding to a saved playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#playlist-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playlist files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bookmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic Resume
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. The database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Files and advanced topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menu-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix: the Settings menu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../differences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differences from Rockbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://folkbox.greenjon.com/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ← folkbox.greenjon.com
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-current-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The current playlist
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The current playlist">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-whats-playing-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing what's playing next
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-playlist-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The playlist viewer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The playlist viewer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sorting-the-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sorting the playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saved playlists
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Saved playlists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-playlist-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Playlist Catalogue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-the-current-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving the current playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-to-a-saved-playlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding to a saved playlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#playlist-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playlist files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bookmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bookmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#automatic-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automatic Resume
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-playlists-and-bookmarks">5. Playlists and bookmarks<a class="headerlink" href="#5-playlists-and-bookmarks" title="Permanent link">&para;</a></h1>
+<h2 id="the-current-playlist">The current playlist<a class="headerlink" href="#the-current-playlist" title="Permanent link">&para;</a></h2>
+<p>Whatever Folkbox is playing is the <em>current playlist</em>, also called the
+dynamic playlist. It's saved when Folkbox closes and restored when it
+starts, so playback resumes where it was.</p>
+<h3 id="creating-it">Creating it<a class="headerlink" href="#creating-it" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>By playing a track</strong> from the file browser or the database: Folkbox
+  builds a playlist of everything listed there and starts at the track you
+  tapped. This replaces the current playlist.</li>
+<li><strong>By playing a playlist file</strong> (<code>.m3u</code>, <code>.m3u8</code>). Tapping one in the file
+  browser or the Playlist Catalogue shows its tracks; tap <em>Play</em> at the top
+  to play it from the start, or a track to play it from there.</li>
+<li><strong>With <em>Playing Next…</em></strong> (below).</li>
+</ul>
+<p>If you've changed the current playlist (added, moved or removed tracks),
+Folkbox asks before replacing it, unless <em>General Settings › Playlists ›
+Current Playlist › Warn When Erasing Dynamic Playlist</em> is off.</p>
+<h3 id="choosing-whats-playing-next">Choosing what's playing next<a class="headerlink" href="#choosing-whats-playing-next" title="Permanent link">&para;</a></h3>
+<p><em>Playing Next…</em> is in the context menu of tracks, folders and playlists
+(hold one). It adds them to the current playlist:</p>
+<ul>
+<li><strong>Play Next:</strong> right after the playing track.</li>
+<li><strong>Add:</strong> after the tracks you added last or, if you haven't added any,
+  right after the playing track.</li>
+<li><strong>Play Last:</strong> at the end of the playlist.</li>
+<li><strong>Add Shuffled:</strong> at random places.</li>
+<li><strong>Play Last Shuffled:</strong> at the end, in random order.</li>
+</ul>
+<p>Or replaces it:</p>
+<ul>
+<li><strong>Play:</strong> the selection becomes the playlist. With <em>Keep Current Track
+  When Replacing Playlist</em> on, the playing track finishes first.</li>
+<li><strong>Play Shuffled:</strong> the same, in random order.</li>
+</ul>
+<p><strong>Queued tracks</strong> are added for one play and drop out of the playlist once
+played; they're never saved to a playlist file. The <em>Queue…</em> items appear
+when <em>Settings › General Settings › Playlists › Current Playlist › Show
+Queue Options</em> is on, and the shuffled items when <em>Show Shuffled Adding
+Options</em> is on.</p>
+<p>On a folder, <em>Playing Next…</em> adds every track in it, and with
+<em>Recursively Insert Directories</em> on, the tracks in its subfolders too.</p>
+<h2 id="the-playlist-viewer">The playlist viewer<a class="headerlink" href="#the-playlist-viewer" title="Permanent link">&para;</a></h2>
+<p>Open it by tapping the album art on the While Playing Screen, swiping up
+there, or <em>Current Playlist › View Current Playlist</em> in the WPS context
+menu. The playing track is highlighted.</p>
+<ul>
+<li><strong>Tap</strong> a track to play it.</li>
+<li><strong>Swipe a track left</strong> to remove it. <em>Undo</em> appears at the bottom for a
+  few seconds.</li>
+<li><strong>Drag a track by its ≡ handle</strong> (on the right) to move it.</li>
+<li><strong>Hold</strong> a track for its menu: Playing Next, Add to Playlist, Remove,
+  Move (tap the track, then tap where it goes), Show Track Info, Shuffle,
+  Sort Playlist, Save, and Playlist Viewer Settings.</li>
+</ul>
+<p>What each line shows follows <em>General Settings › Playlists › Playlist
+Viewer Settings</em>: <em>Show Icons</em>, <em>Show Indices</em> (the numbers) and <em>Track
+Display</em>. Track Display is <em>Track Name Only</em> by default, which is the file
+name without its extension. Choose <em>Title from ID3 Tags</em> to see the tags'
+titles instead.</p>
+<p>The WPS context menu's <em>Current Playlist</em> submenu also has <em>Reshuffle</em>,
+<em>Sort Playlist</em>, <em>Save Current Playlist</em>, <em>Search in Playlist</em> and <em>Playing
+Time</em> (the total length and the time left).</p>
+<h3 id="sorting-the-playlist">Sorting the playlist<a class="headerlink" href="#sorting-the-playlist" title="Permanent link">&para;</a></h3>
+<p><em>Sort Playlist</em> puts the current playlist in order by its tags:</p>
+<ul>
+<li><strong>Artist:</strong> artist, then album, disc and track number.</li>
+<li><strong>Album Artist:</strong> album artist (or artist), then year, album, disc and
+  track number.</li>
+<li><strong>Album:</strong> album, then album artist, disc and track number.</li>
+<li><strong>Title:</strong> track title.</li>
+<li><strong>Year:</strong> year, then album artist, album, disc and track number.</li>
+<li><strong>File Path:</strong> the file's folder and name.</li>
+</ul>
+<p>Tracks with an empty tag go after the others, and the file path decides
+ties. Names compare without regard to case, with numbers in numeric order
+("Track 2" before "Track 10"). Tags come from the database; tracks that
+aren't in it are read from their files, which takes a moment for a long
+playlist.</p>
+<p>The playing track keeps playing wherever it lands, so the tracks sorted in
+front of it won't play unless Repeat is on. Queued tracks still waiting to
+play stay right after it. Sorting turns Shuffle off, and the sorted order
+becomes the playlist's own order: turning Shuffle on and off again comes
+back to it.</p>
+<h2 id="saved-playlists">Saved playlists<a class="headerlink" href="#saved-playlists" title="Permanent link">&para;</a></h2>
+<h3 id="the-playlist-catalogue">The Playlist Catalogue<a class="headerlink" href="#the-playlist-catalogue" title="Permanent link">&para;</a></h3>
+<p><em>Playlists</em> in the main menu lists the playlist files in the <code>Playlists</code>
+folder inside your music folder, with any folders inside it first, so you
+can group playlists in subfolders (make them in the file browser). Tap a
+folder to open it and Back to leave it. Tap a playlist to see its tracks:
+<em>Play</em> at the top plays it from the start, and tapping a track plays it from
+there. This is the same view you get by tapping a playlist file in the file
+browser. Hold a playlist for its context menu
+(<em>Playing Next…</em>, <em>View</em>, <em>Rename</em>, <em>Delete</em> and the rest). The menu
+button in the catalogue's title bar has <em>Create Playlist</em> (every track in
+the music folder), <em>Save Current Playlist</em> and <em>View Current Playlist</em>.</p>
+<p>Saving a playlist needs permission to write to your music folder. If you
+chose the folder in an old version of Folkbox and saving fails, choose it
+again in <em>General Settings › Database › Select directories to scan</em>.</p>
+<h3 id="saving-the-current-playlist">Saving the current playlist<a class="headerlink" href="#saving-the-current-playlist" title="Permanent link">&para;</a></h3>
+<p><em>Current Playlist › Save Current Playlist</em> in the WPS context menu (or the
+catalogue's menu) asks for a name and saves the playlist into the catalogue
+as an <code>.m3u8</code> file. Queued tracks aren't saved.</p>
+<h3 id="adding-to-a-saved-playlist">Adding to a saved playlist<a class="headerlink" href="#adding-to-a-saved-playlist" title="Permanent link">&para;</a></h3>
+<p><em>Add to Playlist…</em> in a track's or folder's context menu adds it to a
+playlist in the catalogue (including its subfolders), or to a new one,
+without touching what's playing.</p>
+<h3 id="playlist-files">Playlist files<a class="headerlink" href="#playlist-files" title="Permanent link">&para;</a></h3>
+<p>Folkbox reads <code>.m3u</code> and <code>.m3u8</code> files as Rockbox does: one track per line,
+lines starting with <code>#</code> ignored, paths relative to the playlist's folder or
+absolute storage paths such as <code>/Music/Artist/track.flac</code>. Windows-style
+paths with backslashes and drive letters work. <code>.m3u8</code> files (and files
+starting with a UTF-8 marker) are read as UTF-8, others as ISO-8859-1. Saved
+playlists use absolute paths, so Rockbox players with the music at the same
+path can read them.</p>
+<h2 id="bookmarks">Bookmarks<a class="headerlink" href="#bookmarks" title="Permanent link">&para;</a></h2>
+<p>A bookmark remembers a playlist, a track and a position, so you can come
+back to an audiobook or a long mix later.</p>
+<ul>
+<li><strong>Create one:</strong> <em>Bookmarks › Create Bookmark</em> in the WPS context menu.
+  Folder playlists and playlist files can be bookmarked. A playlist built
+  by adding tracks from different folders can't.</li>
+<li><strong>Automatically:</strong> <em>General Settings › Bookmarking › Bookmark on Stop</em>
+  creates (or asks to create) a bookmark when you stop. <em>Update on Stop</em>
+  updates the one you loaded.</li>
+<li><strong>Use one:</strong> <em>Recent Bookmarks</em> in the main menu (with <em>Maintain a List of
+  Recent Bookmarks?</em> on), <em>Bookmarks</em> in a folder's or playlist's context
+  menu, or tapping a <code>.bmark</code> file. Tap a bookmark to resume it and hold it
+  to delete it.</li>
+<li><em>Load Last Bookmark</em> asks whether to resume the last bookmark when you
+  play a folder or playlist that has one. Choosing <em>Play</em> in a playlist's
+  track list checks for a bookmark; tapping a track plays that track.</li>
+</ul>
+<p>Folkbox keeps its bookmarks in its own storage, in Rockbox's <code>.bmark</code>
+format, rather than beside the music.</p>
+<h2 id="automatic-resume">Automatic Resume<a class="headerlink" href="#automatic-resume" title="Permanent link">&para;</a></h2>
+<p><em>General Settings › Automatic Resume</em> remembers where you stopped in each
+file (for example audiobooks and podcasts) and starts there next time.
+<em>Resume on automatic track change</em> chooses whether that also happens when
+playback moves to a track on its own.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../04-while-playing-screen/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 4. The While Playing Screen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                4. The While Playing Screen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06-database/" class="md-footer__link md-footer__link--next" aria-label="Next: 6. The database">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                6. The database
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2003–2026 The Rockbox Team and contributors; modifications © 2026 greenjon and the Folkbox contributors. GNU Free Documentation License 1.2 or later. Folkbox is not made, endorsed or supported by the Rockbox project.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

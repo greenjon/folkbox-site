@@ -1,0 +1,1185 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use Folkbox, the Android music player built on Rockbox's codecs, sound processing and settings.">
+      
+      
+      
+        <link rel="canonical" href="https://folkbox.greenjon.com/manual/04-while-playing-screen/">
+      
+      
+        <link rel="prev" href="../03-interface/">
+      
+      
+        <link rel="next" href="../05-playlists-and-bookmarks/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>4. The While Playing Screen - Folkbox Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/manual.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-the-while-playing-screen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-header__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folkbox Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. The While Playing Screen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-nav__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    Folkbox Manual
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The While Playing Screen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The While Playing Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-cabbie-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Cabbie layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#touch-and-gestures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Touch and gestures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The context menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-b-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A-B repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuesheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuesheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pitch-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pitch screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-rater-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Rater layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-playlists-and-bookmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Playlists and bookmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. The database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Files and advanced topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menu-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix: the Settings menu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../differences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differences from Rockbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://folkbox.greenjon.com/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ← folkbox.greenjon.com
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-cabbie-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Cabbie layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#touch-and-gestures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Touch and gestures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-context-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The context menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-b-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A-B repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuesheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuesheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pitch-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pitch screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-rater-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Rater layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-the-while-playing-screen">4. The While Playing Screen<a class="headerlink" href="#4-the-while-playing-screen" title="Permanent link">&para;</a></h1>
+<p>The While Playing Screen (WPS) shows what's playing. Open it with <em>Now
+Playing</em> in the main menu, or the mini-player at the bottom of any list.</p>
+<h2 id="the-cabbie-layout">The Cabbie layout<a class="headerlink" href="#the-cabbie-layout" title="Permanent link">&para;</a></h2>
+<p>The default layout follows Rockbox's cabbiev2 theme:</p>
+<ul>
+<li>the <strong>NOW PLAYING</strong> bar</li>
+<li>the album art, then the album, title and artist (and the codec and bit
+  rate). Without art, the track lines move up and the genre and codec lines
+  fill the space.</li>
+<li>the next track, at the bottom of the track area</li>
+<li>the <strong>progress bar</strong>, then the elapsed time, the track's place in the
+  playlist ("3 of 12") and the time left</li>
+<li>the <strong>controls</strong>: rewind/previous, fast forward/next, volume, shuffle,
+  repeat and play/pause</li>
+</ul>
+<p>Other layouts are described <a href="#layouts">below</a>.</p>
+<h2 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Tap</th>
+<th>Hold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⏮</td>
+<td>Previous track (or the start of this one, per <em>Rewind Across Tracks</em>)</td>
+<td>Rewind, speeding up as you hold</td>
+</tr>
+<tr>
+<td>⏭</td>
+<td>Next track</td>
+<td>Fast forward, speeding up as you hold</td>
+</tr>
+<tr>
+<td>🔊</td>
+<td>Shows the volume bar for a moment</td>
+<td></td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td>Turns shuffle on or off</td>
+<td></td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Steps through Off, All, One, Shuffle and A-B</td>
+<td></td>
+</tr>
+<tr>
+<td>▶ / ❚❚</td>
+<td>Play or pause</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td>Progress bar</td>
+<td>Jumps there</td>
+<td>Drag to seek; the bar thickens while you drag</td>
+</tr>
+<tr>
+<td>Time left</td>
+<td>Switches between the time left and the track's length</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Rewind and fast forward follow Rockbox's <em>FF/RW Min Step</em> and <em>FF/RW Accel</em>
+settings (<em>Playback Settings › Fast-Forward/Rewind</em>). With the phone's
+volume keys, the volume bar appears too. Folkbox has one volume, the
+phone's media volume, which the <em>Volume</em> setting also changes.</p>
+<h2 id="touch-and-gestures">Touch and gestures<a class="headerlink" href="#touch-and-gestures" title="Permanent link">&para;</a></h2>
+<p><strong>Tap the album art</strong> to open the current playlist, as in cabbiev2.</p>
+<p><strong>Tap the track lines or the space around the art</strong> for the pop-up, which
+holds three buttons for a few seconds:</p>
+<ul>
+<li><strong>Folder:</strong> the file browser (at the playing track, if <em>Follow Playlist</em>
+  is on) or the browser you started from.</li>
+<li><strong>Q:</strong> the Quick Screen (or Shortcuts; see <a href="../03-interface/#quick-screen">Quick
+  Screen</a>).</li>
+<li><strong>C:</strong> the WPS context menu (below). Holding <strong>C</strong> runs the <em>WPS
+  Hotkey</em>.</li>
+</ul>
+<p><strong>Gestures</strong> work over the art and the track lines. Each can be turned off
+in <em>Settings › Theme Settings › Folkbox › Now Playing Gestures</em>; all are on
+by default.</p>
+<table>
+<thead>
+<tr>
+<th>Gesture</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swipe left</td>
+<td>Next track</td>
+</tr>
+<tr>
+<td>Swipe right</td>
+<td>Previous track</td>
+</tr>
+<tr>
+<td>Swipe up</td>
+<td>The current playlist</td>
+</tr>
+<tr>
+<td>Double-tap</td>
+<td>Play or pause</td>
+</tr>
+<tr>
+<td>Long-press</td>
+<td>The context menu</td>
+</tr>
+<tr>
+<td>Drag up or down along the right edge</td>
+<td>Volume (the volume bar shows)</td>
+</tr>
+</tbody>
+</table>
+<p>With <em>Double-Tap</em> on, a single tap waits a moment to be sure it isn't a
+double one, so the pop-up and the playlist open a little later. Turn
+Double-Tap off if that bothers you.</p>
+<h2 id="the-context-menu">The context menu<a class="headerlink" href="#the-context-menu" title="Permanent link">&para;</a></h2>
+<p>The <strong>C</strong> button (or a long-press) opens the WPS context menu:</p>
+<ul>
+<li><strong>Current Playlist:</strong> view, save, reshuffle, sort, and the playlist's
+  playing time</li>
+<li><strong>Add to Playlist…</strong></li>
+<li><strong>Sound Settings</strong>, <strong>Playback Settings</strong></li>
+<li><strong>Minimum Stars:</strong> pass over tracks rated below this (see
+  <a href="../07-settings/#playback-settings">Playback Settings</a>)</li>
+<li><strong>Bookmarks:</strong> create a bookmark, or list this playlist's bookmarks</li>
+<li><strong>Set Song Rating</strong> (with <em>Gather Runtime Data</em> on)</li>
+<li><strong>Show Track Info:</strong> every tag Rockbox's parser read, plus codec, bit
+  rate, ReplayGain and file details</li>
+<li><strong>Show in Files:</strong> opens the file browser at the track</li>
+<li><strong>Pitch:</strong> the pitch screen (below)</li>
+<li><strong>Browse Cuesheet</strong> (when the track has a cuesheet)</li>
+<li><strong>View Album Art</strong></li>
+<li><strong>Delete</strong> the file (asks first)</li>
+<li>the items set in <em>General Settings › While Playing Screen</em> (<em>Set Context
+  Item 1–4</em>): for example Open Plugin, Show Track Info, Delete</li>
+</ul>
+<p><strong>The WPS Hotkey</strong> (<em>General Settings › While Playing Screen › WPS Hotkey</em>)
+is run by holding the <strong>C</strong> button. Set it to <em>Open Plugin</em> and choose a
+plugin, such as the LRC Player, to open it with one press.</p>
+<h2 id="a-b-repeat">A-B repeat<a class="headerlink" href="#a-b-repeat" title="Permanent link">&para;</a></h2>
+<p>Set <em>Repeat</em> to <strong>A-B</strong> (tap the repeat button until it shows A-B). A row
+of three buttons appears above the controls:</p>
+<ul>
+<li><strong>A:</strong> sets the start point to where playback is now.</li>
+<li><strong>B:</strong> sets the end point and jumps back to A. From then on, the part
+  between A and B loops.</li>
+<li><strong>A-B ✕:</strong> clears both points.</li>
+</ul>
+<p>The points are marked on the progress bar with arrows, as in Rockbox.</p>
+<h2 id="cuesheets">Cuesheets<a class="headerlink" href="#cuesheets" title="Permanent link">&para;</a></h2>
+<p>When a track has a cuesheet (embedded, or a <code>.cue</code> file beside it; see
+<em>Playback Settings › Cuesheet Support</em>), its sub-tracks are marked on the
+progress bar, next/previous move between them, and <em>Browse Cuesheet</em> in
+the WPS context menu lists them so you can jump to one.</p>
+<h2 id="the-pitch-screen">The pitch screen<a class="headerlink" href="#the-pitch-screen" title="Permanent link">&para;</a></h2>
+<p><em>Pitch</em> in the context menu opens Rockbox's pitch screen, with the touch
+layout of Rockbox's pitch screen plugin. It changes the playback speed and
+pitch: by rate (both together, like a turntable), by semitones, or, with
+<em>Sound Settings › Timestretch</em> on, speed and pitch separately. The cells
+step the value; hold one to repeat. The setting is kept when Folkbox
+restarts, as Rockbox does.</p>
+<h2 id="layouts">Layouts<a class="headerlink" href="#layouts" title="Permanent link">&para;</a></h2>
+<p><em>Settings › Theme Settings › While Playing Screen</em> chooses the layout. It's
+saved in Rockbox's <code>wps</code> setting, under the names in brackets.</p>
+<ul>
+<li><strong>Cabbie</strong> (<code>cabbiev2</code>): the screen described above. The default.</li>
+<li><strong>Big Art</strong> (<code>slop-bigart</code>): the album art as big as fits, with the title,
+  artist and album over its bottom edge, on a blurred copy of the art
+  (Android 12 and later). Tracks without art fall back to large type.</li>
+<li><strong>Large</strong> (<code>slop-large</code>): no art; very large type and bigger buttons, for
+  the car or the gym.</li>
+<li><strong>Minimal</strong> (<code>slop-minimal</code>): no art; the track lines, the progress bar,
+  skip and play/pause only.</li>
+<li><strong>Rater</strong> (<code>slop-rater</code>): Minimal with keys for rating, described below.</li>
+</ul>
+<p>The gestures, the pop-up and the controls work the same way in every
+layout. When the phone is turned sideways, every layout puts the art and
+track on the left and the progress bar and controls on the right.</p>
+<p><strong>Album Art Colours</strong> (<em>Theme Settings › Folkbox</em>, off by default) take the
+bar and button colours from the album art while the playing screen is
+showing, and go back to your theme's colours everywhere else.</p>
+<h2 id="the-rater-layout">The Rater layout<a class="headerlink" href="#the-rater-layout" title="Permanent link">&para;</a></h2>
+<p>Folkbox's own layout, not a Rockbox skin, for rating a large collection
+quickly, for example to decide what to keep. Choose <strong>Rater</strong> in <em>Theme
+Settings › While Playing Screen</em>, then play what you want to rate: a
+playlist from the Playlist Catalogue, a folder, or an artist or album from
+the database.</p>
+<p>Under the track lines it shows the track's stars (or <em>unrated</em>). Above the
+skip and play buttons is one large key for each rating from 1 to 5 stars,
+and <strong>Undo</strong>, which puts the last rating back. A tap on a star key saves
+the rating (stored as Rockbox's rating, stars × 2, the value <em>Set Song
+Rating</em> sets) and, with <em>Next Track After Rating</em> on, moves to the next
+unrated track. Tracks must be in the database to be rated (see <a href="../06-database/">The
+database</a>). After each rating Folkbox writes
+<code>database_changelog.txt</code> (<em>Export Modifications</em>) to your music folder, so
+other tools can read your ratings off the card.</p>
+<p>While Rater is the layout, the context menu has two more items, both on by
+default (they're also in <em>Theme Settings › Folkbox</em>):</p>
+<ul>
+<li><strong>Skip Rated Tracks</strong>: whenever the player moves to another track (the
+  track ends, you press ⏭, or you swipe), it passes over tracks that
+  already have a rating. While it's on, <em>Playback Settings › Minimum
+  Stars</em> is ignored.</li>
+<li><strong>Next Track After Rating</strong>: a rating moves on to the next track.</li>
+</ul>
+<p>To hear a track in steps, set <em>Playback Settings › Skip Length</em>: the ⏮ and
+⏭ buttons then jump back and forward by that much. A swipe across the track
+still changes track on this layout.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../03-interface/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. The interface">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3. The interface
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-playlists-and-bookmarks/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Playlists and bookmarks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Playlists and bookmarks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2003–2026 The Rockbox Team and contributors; modifications © 2026 greenjon and the Folkbox contributors. GNU Free Documentation License 1.2 or later. Folkbox is not made, endorsed or supported by the Rockbox project.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

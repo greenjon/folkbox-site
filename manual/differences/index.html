@@ -1,0 +1,1548 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to use Folkbox, the Android music player built on Rockbox's codecs, sound processing and settings.">
+      
+      
+      
+        <link rel="canonical" href="https://folkbox.greenjon.com/manual/differences/">
+      
+      
+        <link rel="prev" href="../menu-tree/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Differences from Rockbox - Folkbox Manual</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/manual.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#where-folkbox-differs-from-rockbox" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-header__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Folkbox Manual
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Differences from Rockbox
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://folkbox.greenjon.com/" title="Folkbox Manual" class="md-nav__button md-logo" aria-label="Folkbox Manual" data-md-component="logo">
+      
+  <img src="../assets/icon.png" alt="logo">
+
+    </a>
+    Folkbox Manual
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/greenjon/folkbox" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-while-playing-screen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The While Playing Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-playlists-and-bookmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Playlists and bookmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. The database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Files and advanced topics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../menu-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix: the Settings menu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differences from Rockbox
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Differences from Rockbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#playback-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playback engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playback settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playlists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-menus-and-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menus and files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-and-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database and tags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://folkbox.greenjon.com/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ← folkbox.greenjon.com
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#playback-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playback engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playback settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        General settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playlists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context-menus-and-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context menus and files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-and-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database and tags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="where-folkbox-differs-from-rockbox">Where Folkbox differs from Rockbox<a class="headerlink" href="#where-folkbox-differs-from-rockbox" title="Permanent link">&para;</a></h1>
+<p>Folkbox aims to behave like Rockbox. This file records every known place where
+it doesn't, whether it's a shortcut, an Android limitation or something not
+built yet. Each entry says what Rockbox does and what Folkbox does instead.
+Anything new goes here in the same change that introduces it.</p>
+<h2 id="playback-engine">Playback engine<a class="headerlink" href="#playback-engine" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Sound-menu low latency.</strong> Rockbox lowers its buffering while you're in
+  the sound menus (<code>lowlatency_callback</code>), so EQ and other DSP changes are
+  heard at once. Folkbox doesn't. With crossfade on, DSP changes are heard
+  only after the audio already buffered has played, which can be up to the
+  fade-out delay + duration + 1 s.</li>
+<li><strong>Buffer size without crossfade.</strong> Rockbox buffers far ahead (file buffer
+  plus PCM buffer watermark). Folkbox decodes only 1/4 s ahead when crossfade
+  is off, to keep settings changes quick.</li>
+<li><strong>Seeking while the next track is already decoding.</strong> Rockbox re-buffers
+  the current track. Folkbox restarts the current file at the seek position.</li>
+<li><strong>Output rate.</strong> Folkbox's DSP always outputs 44.1 kHz (the rate Rockbox's
+  <code>warble</code> configuration fixes) and Android resamples to the device rate.
+  Rockbox's hosted builds also use a fixed rate, but hardware targets can
+  differ.</li>
+<li><strong>Volume.</strong> Volume is Android's media volume, as in Rockbox's own Android
+  port: the Volume setting, the Quick Screen item, the volume keys, the
+  volume bar and the right-edge drag all move it, in Android's steps
+  (shown as "7 / 15") rather than in dB. Rockbox's software volume stays at
+  0 dB. Volume isn't written to or read from <code>.cfg</code> files, and it has no
+  Reset Setting (Reset Settings leaves it alone).</li>
+<li><strong>Maximum Volume Limit.</strong> Dropped: Android's media volume can't be capped,
+  since the phone's volume keys go past any limit. It isn't in Sound
+  Settings and isn't saved or loaded.</li>
+<li><strong>Track skip beep.</strong> Rockbox mixes the beep on its own mixer channel,
+  scaled by master volume, and it can sound while playback is paused. Folkbox
+  mixes it into the output after volume and balance, and it isn't heard while
+  paused.</li>
+<li><strong>Fade on Stop/Pause.</strong> Folkbox fades on pause and resume, but Stop is
+  immediate. Rockbox also fades on stop.</li>
+<li><strong>Codecs.</strong> <code>sid</code> (cRSID) isn't built, because it uses GCC nested functions
+  that the NDK's clang rejects. <code>ape</code> is missing on x86_64 only (MMX inline
+  assembly); phones are arm64 and have it.</li>
+<li><strong>Position.</strong> The position shown is interpolated from stamps taken as audio
+  is buffered, so it can drift slightly from Rockbox's codec-reported elapsed
+  time, especially with timestretch.</li>
+</ul>
+<h2 id="settings">Settings<a class="headerlink" href="#settings" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Target.</strong> The settings tree is extracted from Rockbox's hosted app
+  (<code>sdlapp</code>) configuration. Settings that exist only for other targets, such
+  as recording, radio or hardware EQ, are absent.</li>
+<li><strong>Menu callbacks</strong> (e.g. <code>lowlatency_callback</code>, <code>eq_setting_callback</code>,
+  item-hiding callbacks) aren't run. Every item is always shown.</li>
+<li><strong>Dimmed items.</strong> These are a Folkbox addition: settings Folkbox doesn't act
+  on yet are shown dimmed, but are still editable and saved.</li>
+<li><strong>Value screens.</strong> In Rockbox you scroll through values and the setting
+  changes as you go (live for sound settings), then you confirm or cancel. In
+  Folkbox you tap a value, which applies it and goes back.</li>
+<li><strong>Graphical EQ.</strong> The same screen, ranges and steps as Rockbox's. Touch
+  is direct: tap a band, tap its type, gain, cutoff or Q to edit that, and
+  step with −/+ (−−/++ for big steps), which repeat while held. Rockbox's
+  touchscreen keymap for this screen is a 3x3 grid instead.</li>
+<li><strong>Not editable yet.</strong> Custom-type settings other than the EQ
+  bands, the While Playing Screen items and the
+  Quick Screen items (e.g. touchscreen calibration).</li>
+<li><strong>Automatic Resume custom folders.</strong> "In custom directories only" opens a
+  port of Rockbox's db_folder_select plugin over the music folder, and the
+  list is matched as Rockbox's autoresumable() does.</li>
+<li><strong>Browse actions.</strong> Fonts and skins aren't available.</li>
+<li><strong>Language.</strong> Rockbox's 48 languages are built in, made from its own
+  <code>.lang</code> files the way Rockbox builds <code>.lng</code> files, so strings a language
+  doesn't translate stay English as in Rockbox. General Settings ›
+  Language lists them by file name with each one's own name (from Rockbox
+  Utility's table) instead of browsing <code>/.rockbox/langs</code>; the setting is
+  saved as Rockbox saves it (<code>lang: /.rockbox/langs/deutsch.lng</code>). With no
+  language chosen Rockbox uses English; Folkbox uses the phone's language
+  when Rockbox has it (matched on Rockbox Utility's locales), else English,
+  and the list's first line, Phone's language, goes back to that. Picking
+  a language redraws every screen and returns to the top of Settings.
+  Folkbox's own text (its settings, notes and messages, and TalkBack words
+  Rockbox has no string for) is in Android string resources
+  (<code>app/src/main/res/values/strings*.xml</code>), looked up in the language
+  Rockbox's strings are in rather than the phone's. Its translations
+  (<code>values-&lt;language&gt;/</code>) are unreviewed machine-translation drafts that use
+  each language's Rockbox terms; the licence notice in About Folkbox stays
+  in English. Right-to-left languages
+  show their text right to left, but lists aren't mirrored as Rockbox
+  mirrors them.
+  Browse .cfg Files and Browse EQ Presets open Android's file picker. There is
+  no bundled EQ preset folder. Browse Theme Files lists Folkbox's own themes
+  (Cabbie, Ocean, OLED Black, Light, High Contrast; colours, Line Selector
+  Type and Line Separator only) rather than Rockbox's, marks the one in use,
+  and stays open so several can be tried; "Other theme file…" opens
+  Android's file picker for themes of your own.</li>
+<li><strong>Stored but unused.</strong> Most General and Theme settings are saved and
+  written to <code>.cfg</code> files but don't change anything yet.</li>
+<li>
+<p><strong><code>.cfg</code> header.</strong> Saved files say they were created by Folkbox, and give
+  the Rockbox revision the settings were taken from.</p>
+</li>
+<li>
+<p><strong>File View.</strong> Sorting, Show Files, Show Filename Extensions, Show Path,
+  Follow Playlist and Always Remember Last Folder work as in Rockbox.
+  "Supported" files are the ones Folkbox can do something with: audio,
+  playlists, <code>.cfg</code> (loads the settings), <code>.cue</code> (shows its tracks), <code>.bmark</code>
+  (lists its bookmarks) and <code>.lrc</code>/<code>.lrc8</code>/<code>.snc</code> (open the LRC Player).
+  Other files, such as images and text, do nothing when opened, since their
+  Rockbox viewer plugins aren't ported. Sort By Type orders playlists, then
+  audio, then the other known types, then unknown ones.</p>
+</li>
+<li>
+<p><strong>Default Codepage.</strong> Tags without an encoding are read through Rockbox's
+  own codepage tables, made at build time by Rockbox's <code>tools/codepages</code> and
+  kept in Folkbox's storage rather than <code>/.rockbox/codepages</code>.</p>
+</li>
+</ul>
+<h2 id="playback-settings">Playback settings<a class="headerlink" href="#playback-settings" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Shuffle.</strong> Tracks added while shuffled are appended to the remembered
+  natural order. Turning shuffle off therefore puts them at the end, not where
+  they were inserted.</li>
+<li><strong>Repeat from the player buttons.</strong> The playing screen's repeat button
+  steps through all five Rockbox modes (Off, All, One, Shuffle, A-B), as
+  cabbiev2's does. The notification and lock screen know only Media3's
+  Off/All/One.</li>
+<li><strong>A-B repeat.</strong> Rockbox sets A and B with hardware buttons; cabbiev2's
+  touch screen has none for it. In Folkbox, with Repeat set to A-B, a row of
+  A, B and A-B ✕ (clear) buttons appears above the controls. The markers are
+  drawn on the progress bar as Rockbox does. The B marker is checked every
+  50 ms against Rockbox's 200 ms window.</li>
+<li><strong>Party Mode.</strong> Rockbox's playing screen also refuses Play while paused.
+  Folkbox lets a paused player resume, and locks pause, stop, seek and skip
+  only while music plays. Playing from the database or a playlist file
+  queues the tracks last; Rockbox refuses with a "Party Mode" message (and
+  does nothing for a track picked in a playlist file's viewer).</li>
+<li><strong>Single Mode "Playlist".</strong> Only an automatic folder change counts as a new
+  playlist.</li>
+<li><strong>Auto-Change Directory.</strong> Android grants only the chosen music folder, so
+  folder changes always stay inside it. "Constrain Auto-Change" therefore has
+  no further effect. "Random" picks from <code>folder_advance_list.dat</code>, made by
+  the Random Folder Advance plugin, as in Rockbox; without it, it moves to
+  the next folder. A "folder playlist"
+  means every track came from the same folder (Rockbox's <code>dirplay</code> flag).</li>
+<li><strong>FF/RW.</strong> The acceleration follows Rockbox's <code>ffwd_rew()</code>, but steps
+  repeat every 150 ms of holding (the UI's rate), not at Rockbox's button
+  repeat rate.</li>
+<li><strong>Cuesheets.</strong> Rockbox also looks in <code>/.rockbox/cue/</code>. Folkbox doesn't,
+  and checks only the embedded cuesheet or chapters, <code>&lt;name&gt;.cue</code> beside the
+  file, and <code>&lt;file&gt;.cue</code>. Cuesheets without a BOM are read as ISO-8859-1;
+  Rockbox uses the Default Codepage setting.</li>
+<li><strong>Automatic Resume.</strong> Resume points are kept per file in Folkbox. Rockbox
+  keeps them in the database (<code>tagcache</code>), so there only database tracks get
+  them. "In custom directories only" behaves like "No", because there's no
+  directory list setting yet.</li>
+<li><strong>Resume.</strong> The saved playlist is restored when the app starts, not at
+  boot. Tracks opened with "Open with" from another app may be unreadable
+  after a restart, because Android's temporary permission expires; they are
+  skipped.</li>
+<li><strong>Start Screen.</strong> If music is already playing when the app opens, it shows
+  the playing screen whatever the setting says. Recent Bookmarks and Open
+  Plugin open the Main Menu.</li>
+<li><strong>Minimum Stars and Play Unrated Tracks.</strong> Folkbox additions at the end
+  of Playback Settings (and Minimum Stars in the WPS context menu). Next,
+  previous and automatic track changes pass over playlist entries rated
+  below the minimum (stars are Rockbox ratings ÷ 2, rounded up), and over
+  unrated ones with Play Unrated off. The playlist isn't changed, and a
+  track picked from a list still plays. The playing screen shows the filter
+  under "3 of 12", and its <em>Next:</em> line skips filtered tracks. The Rater
+  layout's Skip Rated Tracks takes precedence while it's on (previous then
+  isn't filtered, so you can go back and rate a track again).</li>
+<li><strong>Headset Multi-Press Time.</strong> A Folkbox addition at the end of Playback
+  Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
+  plays/pauses with one press, skips to the next track with two and the
+  previous track with three, using Rockbox's skip rules like the ⏮/⏭
+  buttons. Presses group while each follows the last within the set time
+  (450 ms by default, instead of Android's fixed 300 ms double-press);
+  Off makes every press play/pause at once. Separate Play and Pause keys
+  aren't counted.</li>
+<li><strong>Playback log.</strong> The log is the app's <code>files/playback.log</code>, not
+  <code>/.rockbox/playback.log</code>. Paths are storage paths ("/Music/…") for library
+  files, and full paths for app-local files.</li>
+</ul>
+<h2 id="general-settings">General settings<a class="headerlink" href="#general-settings" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Power off.</strong> Rockbox's sleep timer and Idle Poweroff turn the player off.
+  Folkbox does what the clean shutdown does to playback: stop (with the stop
+  fade), save the resume point and end the playback service, which removes
+  the notification. The app's screen, if open, stays.</li>
+<li><strong>On the charger.</strong> Rockbox checks for USB and the charger. Folkbox asks
+  Android whether the phone is charging (USB charging counts).</li>
+<li><strong>Key presses.</strong> For the sleep timer and Idle Poweroff, any player command
+  (screen, notification, headset, lock screen) and any touch on Folkbox's
+  screens counts as a key press. Touches in other apps don't.</li>
+<li><strong>Show Shutdown Message</strong> shows a toast ("Shutting down...").</li>
+<li><strong>Bookmark files.</strong> Rockbox writes <code>&lt;folder&gt;.bmark</code> beside the music and
+  <code>/.rockbox/most-recent.bmark</code>. Folkbox keeps the same lines in its own
+  storage (<code>files/bookmarks/</code>, <code>files/most-recent.bmark</code>), because Android
+  grants it read-only access to the music folder. <code>bookmark.ignore</code> and
+  <code>bookmark.unignore</code> files aren't checked.</li>
+<li><strong>What can be bookmarked.</strong> Folder playlists and playlist files, as in
+  Rockbox. A playlist built by inserting tracks is bookmarked by its folder
+  only when all its tracks share one.</li>
+<li><strong>Shuffled bookmarks.</strong> Rockbox stores its shuffle seed and rebuilds the
+  same order. Folkbox stores the track's place in natural order; loading
+  reshuffles with that track first.</li>
+<li><strong>Bookmark details.</strong> The byte offset is written as 0, and Folkbox resumes
+  by time. Pitch and speed are saved and restored as in Rockbox.</li>
+<li><strong>Bookmark list actions.</strong> Rockbox offers Resume or Delete from a context
+  menu. In Folkbox you tap to resume and hold to delete.</li>
+<li><strong>"Ask" prompts.</strong> They appear only when Folkbox's screen is connected to
+  the player. Stopping from the notification or a headset doesn't ask.</li>
+</ul>
+<h2 id="playlists">Playlists<a class="headerlink" href="#playlists" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Play Last after a mid-playlist start.</strong> When a playlist was started
+  partway through, Rockbox rotates it and "Play Last" inserts at
+  <code>first_index</code>, which is the end of the rotated playlist. Folkbox doesn't
+  rotate, so "Play Last" always appends to the end of the list.</li>
+<li><strong>Catalog folder.</strong> The Playlist Catalog is <code>Playlists/</code> inside the chosen
+  music folder, not <code>/Playlists</code> at the root of the storage. Android only
+  grants Folkbox the folder you picked. Absolute paths in playlist files are
+  still storage paths (<code>/Music/...</code>), as in Rockbox.</li>
+<li><strong>Write access.</strong> Saving or adding to a playlist needs write permission for
+  the music folder. A folder picked before playlists existed was granted
+  read-only, so you have to pick it again (General Settings › Database ›
+  Select directories to scan).</li>
+<li><strong>Saving with queued tracks.</strong> Rockbox asks "Remove Queued Tracks?". Folkbox
+  doesn't ask: it saves without the queued tracks and leaves them in the
+  current playlist, which is what Rockbox does when you answer No.</li>
+<li><strong>Playlist viewer.</strong> A long press opens Rockbox's track menu (Playing
+  Next, Add to Playlist, Remove, Move, Show Track Info, Shuffle, Save,
+  Playlist Viewer Settings) without PictureFlow. Move is "tap a track, then
+  tap where it goes" rather than Rockbox's move-cursor mode. Shuffling a
+  playlist file in the viewer uses Android's random order rather than
+  Rockbox's seeded one.</li>
+<li><strong>Opening a playlist file.</strong> Rockbox's file browser plays a playlist file
+  as soon as you pick it, while its Playlist Catalogue opens the same file in
+  the playlist viewer. Folkbox opens it in the viewer from both places, with
+  a Play row at the top that plays it from the start (checking for a
+  bookmark, as Rockbox's file browser does, unless the list has unsaved
+  edits). Why: a playlist is like a folder, and tapping a folder shows its
+  contents, so a playlist file now does the same, and it behaves the same
+  wherever you open it. Rockbox's split looks like two code paths that grew
+  apart rather than a design choice. Playing Next › Play, and a file
+  shortcut, still play it straight away.</li>
+<li><strong>Catalogue subfolders.</strong> Rockbox's catalogue lists only the playlists in
+  the catalog folder itself; its filter hides folders. Folkbox lists
+  subfolders too (folders first, by name), and you can open them in the
+  catalogue and Add to Existing Playlist.
+  Why: grouping many playlists into folders is useful, and showing folders
+  doesn't stop the list from being playlists only. Folders in the catalogue
+  have no context menu; make, rename or delete them in the file browser.</li>
+<li><strong>Catalogue and bookmarks.</strong> Rockbox checks for a bookmark when you pick a
+  playlist in the catalogue, before the viewer opens, and the next visit
+  reopens the playlist you last played from. Folkbox opens the viewer
+  without checking (Play checks) and always starts at the catalogue list.</li>
+<li><strong>Catalog folder from Set As.</strong> "Set As... › Playlist Directory" works only
+  for a folder inside the music folder.</li>
+<li><strong>Create Playlist.</strong> It collects every track in the music folder, not from
+  <code>/</code>.</li>
+<li><strong>Search in Playlist.</strong> The number found is shown above the results rather
+  than in a splash, and there's no limit on the number of results.</li>
+<li><strong>Playlist names.</strong> You type a name in a text field rather than Rockbox's
+  on-screen keyboard. The suggested name is the playlist file's name, the
+  folder's name or "PlaylistN", following Rockbox's rules.</li>
+<li><strong>Playing time.</strong> Durations come from each track's tags (read by Rockbox's
+  metadata parser). Rockbox uses the lengths it already has in its playlist
+  buffer.</li>
+<li><strong>Queued tracks in the viewer.</strong> They aren't drawn with Rockbox's separate
+  queued icon.</li>
+<li><strong>Sort Playlist.</strong> A Folkbox addition, in the playlist viewer's track menu
+  and in WPS context menu › Current Playlist. Rockbox can only put a
+  playlist back in its file order (unshuffle); Folkbox sorts it by Artist,
+  Album Artist, Album, Title, Year or File Path, using the database's tags
+  (or the file's, for tracks not in it). The playing track keeps playing
+  where it lands, queued tracks still waiting stay right after it, shuffle
+  goes off, and the sorted order becomes the natural order that unshuffling
+  returns to. A bookmark made afterwards still names the folder or playlist
+  file, so loading it plays that in its own order, starting at the
+  bookmarked track.
+  Why: Rockbox keeps the playlist on disk to fit small players, where
+  sorting by tags would be slow; an Android phone has the memory and the
+  database to do it at once.</li>
+</ul>
+<h2 id="context-menus-and-files">Context menus and files<a class="headerlink" href="#context-menus-and-files" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>WPS hotkey.</strong> The first "context_wps" item is the WPS hotkey. Rockbox's
+  touchscreen keymap fires it with a tap in the bottom-right cell of its 3x3
+  grid, but cabbiev2's touch regions replace that grid and leave it unbound.
+  In Folkbox a long press on the "C" button of the playing screen's pop-up
+  runs it.</li>
+<li><strong>Set Song Rating.</strong> You pick 0 to 10 from a list rather than Rockbox's
+  number spinner.</li>
+<li><strong>Open With.</strong> Rockbox lists its viewer plugins. Folkbox hands the file to
+  another Android app through the system chooser.</li>
+<li><strong>Open Plugin.</strong> Choosing it for the WPS hotkey or a context item asks
+  which plugin, as Rockbox's open_plugin_browse does, but from Folkbox's
+  plugin list rather than a file browser over <code>.rock</code> files. The choice is
+  kept in Folkbox's preferences, not <code>open_plugin.dat</code>.</li>
+<li><strong>Not offered.</strong> PictureFlow, Set as Backdrop, and
+  Set As › Database Directory or Recording Directory. Rockbox's Show in Files
+  is offered from the playing screen and the database, as in Rockbox.</li>
+<li><strong>Folder menu.</strong> The menu button in the file browser's title bar is
+  Folkbox's own. It offers Playing Next on the folder, Paste, Create
+  Directory and Change Music Folder, so an empty folder can still be pasted
+  into. Rockbox shows Paste and Create Directory only in an item's context
+  menu (Folkbox does too).</li>
+<li><strong>File operations.</strong> They go through Android's storage framework. Moving
+  tries a direct move first and then copy and delete, as Rockbox tries rename
+  first. There's no "Copying..." or "Deleting..." progress and no way to
+  cancel. A failure shows "Paste Failed" (and so on) without Rockbox's error
+  number.</li>
+<li><strong>Names.</strong> Rename and Create Directory use a text field rather than
+  Rockbox's on-screen keyboard.</li>
+<li><strong>Properties.</strong> Selecting a line doesn't open it full screen. For a folder,
+  the "[Show Track Info]" line (the number of audio files) doesn't open
+  Rockbox's combined track info.</li>
+<li><strong>Track info.</strong> Fields can't be opened full screen. ReplayGain is shown in
+  dB worked out from the gain Rockbox's parser stores, so the last digit can
+  differ from the tag's text.</li>
+<li><strong>Pitch screen.</strong> It has the touchscreen layout of Rockbox's pitch screen
+  plugin. A held cell repeats after 0.5 s and then every 0.1 s, which may
+  differ from Rockbox's touchscreen timing. It has no voice. Pitch and speed
+  are kept like Rockbox's resume pitch and speed and restored when Folkbox
+  starts.</li>
+<li><strong>Start Directory.</strong> "Set As... › Start Directory" takes effect the next
+  time Folkbox starts, which is Rockbox's equivalent of booting.</li>
+</ul>
+<h2 id="database-and-tags">Database and tags<a class="headerlink" href="#database-and-tags" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Database.</strong> The database is Folkbox's own (<code>ui/db</code>), not Rockbox's
+  <code>tagcache</code>. Tags are read with Rockbox's metadata parser.</li>
+<li><strong>Track numbers.</strong> Rockbox reports "no track number" as -1; the database
+  stores 0.</li>
+<li><strong>Scans.</strong> As in Rockbox, the old database stays in use until a scan
+  finishes. A scan saves its progress every 250 newly read files; if
+  Folkbox is closed mid-scan, the scan carries on at the next start without
+  reading those files again. "Auto Update" updates the database each time
+  Folkbox starts (Rockbox: at boot).</li>
+<li><strong>Runtime data.</strong> Play count, rating, play time and last played follow
+  Rockbox's rules (Gather Runtime Data, the 15 s rule, autoscore, the
+  last-played serial, kept on Update Now and lost on Initialize Now). A file
+  that moved gets its statistics back as in Rockbox, but Folkbox compares the
+  file name, artist, album and title themselves rather than their CRC32
+  hashes. The playing screen doesn't show them, because there are no skins.</li>
+<li><strong>Export and Import Modifications.</strong> <code>database_changelog.txt</code> is written
+  to and read from the top of the music folder, not Rockbox's database
+  directory. Its file names are storage paths (<code>/Music/...</code>), so a changelog
+  from a Rockbox player matches when the music sits at the same path.
+  <code>comment</code> and <code>grouping</code> are written empty because Folkbox's database
+  doesn't keep them, <code>lastoffset</code> is 0, and <code>lastelapsed</code> comes from
+  Folkbox's Automatic Resume points (and goes back into them on import).</li>
+</ul>
+<h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Plugins are ports.</strong> Rockbox plugins are C programs written against
+  Rockbox's plugin API and screen. Folkbox ports them one by one in Kotlin
+  (Plugins › apps, …) and keeps their files and formats. Only music-related
+  plugins are ported.</li>
+<li><strong>Random Folder Advance.</strong> <code>folder_advance_list.dat</code> is kept in Folkbox's
+  own storage in Rockbox's binary format. The text files it exports and
+  imports (<code>folder_advance_list.txt</code>) and the optional
+  <code>folder_advance_dir.txt</code> sit at the top of the music folder, not in
+  <code>/.rockbox/</code>. Scanning covers the music folder rather than the whole disk.</li>
+<li><strong>LRC Player.</strong> Lyrics files are looked for as Rockbox does (the track's
+  folder and its parents, each one's "Lrc Directory" subfolder, then the
+  same under "Lrc Directory"), but only inside the music folder. It looks
+  straight away rather than waiting up to 3 s for the track's tags. The
+  wipe moves a character at a time rather than a pixel at a time, lines
+  wrap where Android's text layout breaks them, and the list moves a line
+  at a time. The current line is drawn in the text colour and the rest
+  dimmed, rather than with "Inactive Colour". UTF-16 lyrics files are read
+  but not rewritten as UTF-8. Not ported yet: the Timetag Editor (so the
+  Time Offset isn't saved into the file), Playback Control, Show Statusbar,
+  Inactive Colour.</li>
+<li><strong>Last.fm Logger.</strong> <code>.scrobbler.log</code> goes at the top of the music folder
+  (Rockbox: the top of the player's disk), and the playback logs it reads
+  are Folkbox's own. Its <code>#CLIENT</code> line names Folkbox and its version. View
+  log shows the playback log as a plain list rather than through the
+  separate lastfm_scrobbler_viewer plugin.</li>
+<li><strong>Alarm Clock.</strong> It counts down only while its screen is showing, so it
+  keeps the phone's screen on while it waits (a Rockbox player sits in the
+  plugin the same way). Touch uses the plugin library's 3x3 grid.</li>
+</ul>
+<h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Voice and TalkBack.</strong> Rockbox speaks its own menus because a player
+  has no screen reader. On Android that's TalkBack's job, so Folkbox
+  describes its screens to TalkBack instead of voicing them. List lines
+  are read with their state: a setting's value (which Rockbox lists don't
+  show), "selected" for the current choice or track, "not used yet" for a
+  dimmed setting. Holding a line is announced as Context Menu. Gestures
+  TalkBack can't make have actions: in the playlist viewer, Remove (with
+  Undo) and Move Item Up and Down replace swiping a line away and dragging
+  its handle; each Quick Screen item steps its setting as a tap on it
+  would. On the While Playing Screen the buttons are named for what they do
+  (Play or Pause, Previous Track, Next Track, Volume, Shuffle and Repeat
+  with their state); holding Play is Stop Playback. The progress bar and
+  the volume bar are sliders TalkBack can move, the progress bar reading
+  "elapsed of length"; TalkBack skips through the track with it instead of
+  holding a skip button. The track is one item, read again when the track
+  changes; activating it opens the playlist, as a tap on the art does, and
+  the popup's Files, Quick Screen and Context Menu are its actions.
+  Elsewhere: the graphical EQ's fields say which is being edited and its −
+  and + keys take one step per activation; the colour picker's red, green
+  and blue bars are sliders; each pitch screen cell does what a tap does,
+  with Big step up and down for holding the pitch cells, and the reading
+  is announced as it changes (the ±2% nudge, which lasts only while held,
+  is left to TalkBack's double-tap-and-hold); the Alarm Clock and the
+  Lrcplayer take their grid's taps as actions.</li>
+<li><strong>Voice settings.</strong> Say File Type works through TalkBack: the file
+  browser says "folder", "playlist" or "audio" after the name. Rockbox
+  says the type for files only and "folder" only when spelling names.
+  Voice Directories, Voice Filenames and the .talk clip settings aren't
+  used: TalkBack reads names.</li>
+<li>
+<p><strong>Spoken announcements.</strong> Rockbox speaks with prerecorded <code>.voice</code> clips;
+  Folkbox uses Android's text-to-speech, saying Rockbox's <code>&lt;voice&gt;</code> words in
+  the language in use (in English when the phone has no voice for it) and
+  leaving numbers, times and dates to the speech engine. It is mixed over the
+  music at Voice Prompt Volume without pausing it, as Rockbox's voice is.
+  Announce Battery Level says the level as it falls past 50, 30, 15 and 5%,
+  none while charging, as Rockbox does, but only while Folkbox's player is
+  running, and again each time it starts. A "talk" shortcut says the time and
+  date (Voice Menus on): Rockbox says them when the line is voiced, Folkbox
+  when it's tapped, and TalkBack reads them as the line's state. The time is
+  12- or 24-hour as the phone is set (Folkbox has no Time Format setting).</p>
+</li>
+<li>
+<p><strong>Theme engine.</strong> There is none. Folkbox has a native cabbiev2-style
+  interface instead of Rockbox's skins.</p>
+</li>
+<li><strong>Theme colours.</strong> Foreground, background, line selector start / end /
+  text colour, list separator colour, Line Separator and Line Selector Type
+  work and are read from <code>.cfg</code> files as Rockbox writes them (<code>rrggbb</code>).
+  The defaults are cabbiev2's colours and its touchscreen Line Separator
+  (Auto), the theme Rockbox installs by default, not the values compiled
+  into Rockbox's settings table. With no
+  bitmaps to recolour, Folkbox derives the rest: the backdrop runs from a
+  lighter shade of the background at the top to the background, dim text
+  and the greys of bars and panels are mixes of foreground and background,
+  and the glossy controls and lit icons take the line selector colours.
+  Line Selector Type Pointer draws a cursor in front of the line; Bar
+  (Inverse) uses the foreground colour for the bar and the background
+  colour for its text. The system bar icons turn dark on a light
+  background.</li>
+<li><strong>Colour picker.</strong> Theme Settings › Colours has Rockbox's items and
+  picker: red, green and blue sliders, refusing a foreground equal to the
+  background ("Invalid colour") as Rockbox does. Components run 0–255
+  instead of the LCD's 5/6/5 bits. Touch: drag or tap a slider or step it
+  with −/+ (repeat while held), then OK or Cancel. The picker shows a sample
+  list in the new colour, and the Colours menu shows each colour's hex value.
+  Reset Colours returns to cabbiev2's colours, Folkbox's defaults, rather
+  than the LCD defaults. When the chosen text and background are too close
+  to read (under WCAG's 3:1), the screens on the way to the colours
+  (Settings, Theme Settings, Colours, the picker, Browse Theme Files) draw
+  in cabbiev2's colours so the choice can be undone; the picker warns
+  before such a colour is saved.</li>
+<li><strong>Playing screen popup.</strong> cabbiev2 shows its Browse / Quick Screen /
+  Context Menu popup on any touch, over the track lines. Folkbox shows it
+  only for a tap on the track lines or the space around the art, so using
+  the progress bar, the buttons or a gesture doesn't hide what's playing.</li>
+<li><strong>Playing screen gestures.</strong> Folkbox adds gestures over the art and
+  track lines, each switchable in Theme Settings › Folkbox › Now Playing
+  Gestures (all on by default): swipe left / right for the next / previous
+  track, swipe up for the playlist, double-tap to play or pause,
+  long-press for the Context Menu, and a vertical drag along the right
+  edge for the volume. With Double-Tap on, a single tap waits a moment to
+  be sure it isn't a double one.</li>
+<li><strong>Folkbox settings.</strong> Settings Rockbox doesn't have sit in Theme Settings
+  › Folkbox and are saved in <code>config.cfg</code> under <code>folkbox ...</code> names, which
+  Rockbox ignores. <code>.cfg</code> files saved under the app's earlier names,
+  SlopBox and Sockhop, with <code>slopbox ...</code> or <code>sockhop ...</code> names, still load.</li>
+<li><strong>Haptic feedback.</strong> In place of a player's button clicks, Folkbox
+  vibrates briefly on long-presses, gestures, each step of a held seek or
+  −/+ button, Quick Screen changes, edge volume steps and each new letter
+  while dragging the scroll bar (Theme Settings › Folkbox › Haptic
+  Feedback, on by default; Android's own touch vibration setting applies
+  too). With the click wheel it also ticks for each step of the wheel and
+  each button press, in place of Rockbox's Keyclick, which Folkbox doesn't
+  play.</li>
+<li><strong>Click wheel.</strong> A Folkbox addition (Theme Settings › Folkbox › Click
+  Wheel, off by default): an on-screen scroll wheel driven as Rockbox
+  drives an iPod. The buttons follow Rockbox's iPod keymap
+  (<code>keymap-ipod.c</code>) and its action lookup, including the pre-button rules,
+  so a short press and a hold do different things. Presses repeat at
+  Rockbox's timing. Scrolling steps every 15° as the iPod's driver does,
+  and lists accelerate on fast turns with its curve. Wheel Sensitivity
+  changes the step: Low is 22.5° (the iPod nano's), High 10°. Wheel Side in
+  Landscape puts the wheel right, left or nowhere. Where it differs:</li>
+<li>The wheel can't be clicked, so a touch on a button counts as a press
+    once it has stayed still for a moment (0.12 s, 0.06 s for Select) or is
+    lifted. A touch that moves first turns the wheel. Holds therefore take
+    that much longer than on a player.</li>
+<li>Select+Play (the hotkey) isn't available: the wheel takes one touch at a
+    time.</li>
+<li>Every list uses the file browser's keymap, where Play opens the While
+    Playing Screen and holding it stops playback. Rockbox's setting value
+    lists use the standard keymap, where holding Play goes back. Stop
+    pauses and returns to the start of the track, as holding Folkbox's Play
+    button does.</li>
+<li>Lines outside a screen's scrolling list (a button above it, say) can't
+    be reached with the wheel; tap them.</li>
+<li>Menu from the main menu returns to the screens it came from, but a
+    settings submenu reopens at the top of Settings.</li>
+<li>No beep at the end of a list.</li>
+<li>The cursor (the line selector) is drawn only with the wheel on; with it
+    off, lines highlight as before. A list keeps its cursor while you're
+    in a screen below it, as Rockbox's do.</li>
+<li>The value screens, Quick Screen, Graphical EQ, Pitch, Colour Picker,
+    Bookmarks, Alarm Clock, Lrcplayer and Rater don't take the wheel yet.
+    Use touch there; Left (back) and Menu still work.</li>
+<li>The wheel is hidden while TalkBack is on.</li>
+<li><strong>While Playing Screen layouts.</strong> Folkbox doesn't read <code>.wps</code> skins.
+  Theme Settings › While Playing Screen picks one of Folkbox's own layouts,
+  saved in the <code>wps</code> setting under a skin name: Cabbie (<code>cabbiev2</code>, the
+  default), Big Art (<code>slop-bigart</code>: the art across the screen with the
+  track over it, on a blurred copy of the art on Android 12 and later),
+  Large (<code>slop-large</code>: no art, big type and buttons), Minimal
+  (<code>slop-minimal</code>: no art, only skip and play/pause) and Rater
+  (<code>slop-rater</code>, below). On every layout the time left can be tapped to show the track's length instead, the progress
+  bar thickens while it's dragged, and the Cabbie layout shows the codec
+  line under the artist when there is art. Theme Settings › Folkbox ›
+  Album Art Colours on While Playing Screen (off by default) takes the
+  line selector colours, and so the bars and buttons, from the art while
+  that screen is showing.</li>
+<li><strong>Rater layout</strong> (<code>slop-rater</code>). Folkbox's own, for rating a big
+  collection quickly; a Rockbox skin can show a rating (<code>%rr</code>) but has no
+  way to set one. It is Minimal with the track's stars under it and one key
+  per star (1 to 5), stored as the Rockbox rating stars × 2, the same value
+  Set Song Rating sets, plus Undo. Each rating exports
+  <code>database_changelog.txt</code> (Export Modifications) to the music folder, so
+  the ratings reach the card without a trip to the Database menu. Tracks
+  must be in the database to be rated. While it's the While Playing Screen
+  the context menu has two items Rockbox doesn't, also in Theme Settings ›
+  Folkbox, both on by default: Skip Rated Tracks (the player passes over
+  rated tracks when it changes track, whether a track ends, Next is
+  pressed or a hop runs past the end) and Next Track After Rating. On this
+  layout a swipe across the track always changes track (to the next unrated one
+  with Skip Rated on), while the buttons keep Rockbox's skip rules, so with
+  Skip Length set they hop through the track. It replaces the Track Rater
+  plugin of 1.1.0: its Play Playlist is the Playlist Catalogue or the file
+  browser, and its Order is Shuffle or the database's views. Sorting the
+  queue that's playing by artist, album, year or title went with it.</li>
+<li><strong>Look.</strong> Theme Settings › Folkbox › Flat Style (off by default) drops
+  the gloss from bars, buttons and icons. Text Size (Small, Normal, Large,
+  Huge) scales the type and line heights; it's Folkbox's own setting, and
+  Rockbox's Font setting is still unused.</li>
+<li><strong>Navigation at Bottom.</strong> Theme Settings › Folkbox › Navigation at Bottom
+  (off by default) moves each screen's title bar (back, title, buttons) to
+  the bottom, above the mini-player, for one-handed use.</li>
+<li><strong>Playlist viewer editing.</strong> Besides Rockbox's context menu (Remove,
+  Move), a line can be swiped left to remove it, with Undo for a few
+  seconds, and dragged by its ≡ handle to move it.</li>
+<li><strong>Rotation.</strong> Rockbox's screens have one fixed size. Folkbox follows the
+  phone's rotation; in landscape the While Playing Screen puts the art and
+  track on the left and the bar and controls on the right.</li>
+<li><strong>File browser title.</strong> With Show Path set to Full Path, each folder in
+  the path can be tapped to go back up to it. With Current Directory Only,
+  tapping the folder's name lists the folders above it to jump to.</li>
+<li><strong>Status Bar.</strong> Rockbox's status bar shows battery, volume and play
+  state icons. Folkbox has Android's for that, and uses the Status Bar
+  setting to place a mini-player instead: a strip with a progress line,
+  album art, title, artist and play/pause (hold: stop). Tapping it, or
+  swiping from it into the screen, opens the While Playing Screen. It is
+  hidden on screens that already show the track (While Playing Screen,
+  album art, LRC Player). The default is Bottom (Rockbox's is
+  Top), so a <code>.cfg</code> without a Status Bar line gives Bottom. The Files and
+  Database title bars' ▶ button appears only with the Status Bar off.</li>
+<li><strong>Scroll bar.</strong> Scroll Bar (Off, Left, Right) and Scroll Bar Width work
+  on every list, with the width in dp (at least 4) rather than pixels. On
+  a touchscreen the thumb can be dragged; a touch must start on the thumb,
+  so taps elsewhere along the edge still reach the list. While dragging, a
+  bubble shows the first letter of the top line in Files, the Database's
+  value lists and the Playlist Catalogue (digits as #), and the line
+  number elsewhere. Rockbox's scroll bar only shows position.</li>
+<li><strong>Main menu.</strong> It has Rockbox's order and Settings &gt; Main Menu
+  customisation (a port of the main_menu_config plugin), but only the items
+  Folkbox has: no Recording or FM Radio. Folkbox doesn't use the Rockbox name
+  or logo for itself.</li>
+<li><strong>System menu.</strong> Folkbox's logo as a banner at the top, then Rockbox's
+  Rockbox Info, Credits, Running Time and Legal Notices, plus About Folkbox; no Debug (Keep Out) menu, since its screens
+  are about player hardware. Rockbox Info is "Folkbox Info": battery, the
+  music folder, version (with the Rockbox revision), date, time and free
+  space on internal storage and the SD card. It has no buffer line (Folkbox
+  decodes as it plays rather than filling a big buffer) and no battery time
+  estimate. Running Time counts while Folkbox's playback service is running,
+  not while the phone is on; it resets when the charger is unplugged, as in
+  Rockbox.</li>
+<li><strong>Quick Screen.</strong> It shows Rockbox's four configurable items and uses
+  Rockbox's touchscreen rule (a tap in the top, left, right or bottom third
+  changes that item; anywhere else leaves), drawn as text rather than with
+  Rockbox's arrows.</li>
+<li><strong>Setting context menu.</strong> A long press on a setting gives Rockbox's menu.
+  A long press on a submenu just opens it.</li>
+<li><strong>Shortcuts.</strong> <code>shortcuts.txt</code> is kept in Folkbox's own storage, not
+  <code>/.rockbox/</code>. Its format is Rockbox's. "debug" shortcuts and "reboot" only
+  say they aren't available, "shutdown" closes Folkbox as Idle Poweroff does,
+"talk" time shortcuts say the time (see Spoken announcements), and the <code>icon:</code> number is kept
+  but Folkbox picks the icon by type. A "browse" shortcut to a file opens its
+  folder with the file selected; a "file" shortcut plays it.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../menu-tree/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Appendix: the Settings menu">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Appendix: the Settings menu
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2003–2026 The Rockbox Team and contributors; modifications © 2026 greenjon and the Folkbox contributors. GNU Free Documentation License 1.2 or later. Folkbox is not made, endorsed or supported by the Rockbox project.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

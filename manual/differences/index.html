@@ -1409,10 +1409,15 @@ Anything new goes here in the same change that introduces it.</p>
   checkwps does; the report lists parse errors and tags Folkbox doesn't
   draw, and a theme whose skin doesn't load isn't listed. Long press an
   installed theme to delete the package it came in (Rockbox has no delete);
-  files another package also brought stay.</li>
-<li><strong>Bundled cabbiev2.</strong> cabbiev2 comes at 320×240, 400×240 and 480×272
-  (landscape, sized to sit above the click wheel) and 240×320 and 320×480.
-  The Rockbox logo in its backdrops is replaced by a "folkbox" wordmark.</li>
+  files another package also brought stay. The same menu's <em>Screen Size</em>
+  sets the screen a theme is drawn for, where Folkbox's guess is wrong
+  (Rockbox needs none: a theme is drawn on the player's own screen).</li>
+<li><strong>Bundled cabbiev2.</strong> cabbiev2 comes in nine sizes: 240×320, 320×240,
+  240×400, 320×480, 360×400, 360×640, 400×240, 480×272 and 480×800, the
+  ones that best fill a phone in one of its layouts (portrait or
+  landscape, click wheel on or off). A Rockbox build installs one. The
+  Rockbox logo in its backdrops is replaced by a "folkbox" wordmark, or
+  just taken out where the skin draws over its place (360×640, 480×800).</li>
 <li><strong>Theme colours.</strong> Foreground, background, line selector start / end /
   text colour, list separator colour, Line Separator and Line Selector Type
   work and are read from <code>.cfg</code> files as Rockbox writes them (<code>rrggbb</code>).
@@ -1513,8 +1518,11 @@ Anything new goes here in the same change that introduces it.</p>
     its Rockbox keys.</li>
 <li>The wheel is hidden while TalkBack is on.</li>
 <li><strong>Rockbox skins (<code>.wps</code>).</strong> A <code>wps:</code> setting naming a skin file draws
-  it as Rockbox does, into a virtual screen of the skin's size (from its
-  backdrop, its file name or its viewports), scaled to fill the space
+  it as Rockbox does, into a virtual screen of the skin's size: its
+  backdrop's, else a size in its file name, else one in its theme's or
+  package's name (<code>Snappy-Touch-480x800</code>) that holds what it draws, else
+  the smallest Rockbox screen that holds its viewports, its <code>%x</code> images and
+  the theme's "ui viewport". It's scaled to fill the space
   above the click wheel, or the screen without it, and centred. Rockbox
   draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
   Fill (the default) scales by the largest factor that fits, keeping a
@@ -1534,6 +1542,12 @@ Anything new goes here in the same change that introduces it.</p>
     and switches when the space changes shape; the new size's settings
     load except those changed since the old size loaded. A Rockbox player
     has one screen and one size.</li>
+<li>Browse Theme Files › Theme Sizes for This Screen lists the screen
+    sizes Rockbox's theme site has players for (240 pixels each way or
+    more), ordered by how much of the theme's space each would cover just
+    now, with those players as the site names them and its theme count
+    (December 2026), to look for there.
+    Rockbox has no such list: a player takes its own size.</li>
 <li>Theme Settings › Folkbox › Own Theme in Landscape (off by default)
     keeps Rockbox's theme settings (those Save Theme Settings writes)
     apart for portrait and landscape: turning the phone saves the
@@ -1566,8 +1580,19 @@ Anything new goes here in the same change that introduces it.</p>
     those of a player without them. <code>%VB</code> viewports draw on the backdrop,
     which later viewports' clears show, as in Rockbox; since Folkbox redraws
     the whole screen each time, what they drew is gone from the backdrop
-    once they're hidden. Peak meters
-    (<code>%pm</code>, <code>%pL</code>, <code>%pR</code>) and <code>%Vp</code> aren't drawn yet.</li>
+    once they're hidden.</li>
+<li><code>%Vp</code> (the playlist viewer) lists tracks in playlist order. With
+    Repeat One, Rockbox shows the current track on every line; Folkbox
+    shows the playlist. The line after the current track is the next one
+    Folkbox will play, which skips tracks below <em>Minimum Stars</em>. Until a
+    listed file's tags have been read, its line shows what the playlist
+    knows (title and path).</li>
+<li>Peak meters (<code>%pm</code>, <code>%pL</code>, <code>%pR</code>) measure the decoded audio before
+    Folkbox's volume and before Android's output buffer, so they move a
+    little ahead of what you hear and don't drop when the volume is
+    turned down. A theme with a meter redraws 10 times a second while
+    playing. The bar's own hold-time mark isn't drawn on <code>%pL</code>/<code>%pR</code>
+    bars; <code>%pm</code> draws its peak hold and clip marks as Rockbox does.</li>
 <li>A-B and cue markers aren't drawn on <code>%pb</code> bars.</li>
 <li><code>%bv</code> (battery voltage) and <code>%bt</code> (battery time) show "?"; <code>%lh</code> (disk
     LED) and <code>%mr</code> (remote hold) are always off.</li>

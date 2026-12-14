@@ -496,6 +496,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rockbox themes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-theme-to-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a theme to download
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -856,6 +873,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Rockbox themes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-a-theme-to-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a theme to download
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1082,18 +1116,24 @@ showing, and go back to your theme's colours everywhere else.</p>
 as a player would, pixel for pixel, made bigger to fill the screen. The
 rest of Folkbox keeps its own look in the theme's colours.</p>
 <ul>
-<li><strong>Bundled.</strong> Rockbox's cabbiev2 theme comes in five sizes. In <em>Theme
-  Settings › Browse Theme Files</em>, pick <strong>cabbiev2 320x240</strong>, <strong>400x240</strong> or
-  <strong>480x272</strong> to go with the click wheel (they're wider than tall and sit
-  above it), or <strong>240x320</strong> or <strong>320x480</strong> for the full screen.</li>
+<li><strong>Bundled.</strong> Rockbox's cabbiev2 theme comes in nine sizes, listed in
+  <em>Theme Settings › Browse Theme Files</em> as one theme. Folkbox uses the size
+  that fills the screen best, and changes it when you turn the phone or
+  turn the click wheel on or off.</li>
 <li><strong>Installing.</strong> Themes from Rockbox's theme site come as <code>.zip</code> files.
   Download one to the phone, then choose <em>Browse Theme Files › Install Theme
   Package…</em> and pick it. Folkbox checks each skin and reports problems
   with the line they're on; a theme whose skin can't be drawn isn't listed.
-  Choose a theme made for a screen like the phone's: a portrait one for a
-  full screen, a landscape one (320×240 and similar) above the click wheel.
-  Long press an installed theme to delete it, with the rest of the
-  package it came in.</li>
+  Long press an installed theme for <em>Delete Theme</em>, which takes the rest
+  of the package it came in too. The theme list shows how much of the
+  screen each theme fills, e.g. "3× · 84%".</li>
+<li><strong>A theme the wrong size.</strong> Folkbox works out the screen a theme was
+  made for from its background image, the size in its name, or how far
+  it draws. A theme with none of these can come out the wrong size: too
+  small, or with things missing at an edge. Long press it, choose <em>Screen
+  Size</em>, and pick the size (or player) its page on the theme site gives.
+  A size its layout doesn't fit is refused, with the reason. <em>Automatic</em>
+  goes back to Folkbox's own guess.</li>
 <li><strong>Fonts.</strong> All of Rockbox's fonts are built in, so a theme that names
   one of them needs nothing else installed.</li>
 <li><strong>Choosing.</strong> Picking a theme loads its colours, font and skin. <em>Theme
@@ -1105,6 +1145,59 @@ rest of Folkbox keeps its own look in the theme's colours.</p>
 <li><strong>What's different.</strong> There's no status bar; battery voltage and time
   show "?". The full list is in Folkbox's <code>docs/DIFFERENCES.md</code>.</li>
 </ul>
+<h3 id="choosing-a-theme-to-download">Choosing a theme to download<a class="headerlink" href="#choosing-a-theme-to-download" title="Permanent link">&para;</a></h3>
+<p>Rockbox's theme site lists themes by player, and each player's themes are
+drawn for its screen. A theme fills the phone best when that screen has
+the same shape as the space Folkbox gives it, which depends on how you
+hold the phone and whether the click wheel is on. On most phones today
+(about twice as tall as wide):</p>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Look for</th>
+<th>Players on the site</th>
+<th>Themes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upright, no wheel</td>
+<td>360×640 or 480×800</td>
+<td>Hidizs AP80 PRO MAX; Hiby R1</td>
+<td>about 12</td>
+</tr>
+<tr>
+<td>Upright, with the wheel</td>
+<td>240×320</td>
+<td>Toshiba Gigabeat F/X, SanDisk Sansa Fuze+, FiiO M3K</td>
+<td>about 85</td>
+</tr>
+<tr>
+<td>Sideways, no wheel</td>
+<td>400×240, or 320×240 (fills less)</td>
+<td>Onda VX747 or VX777; iPod Video</td>
+<td>4; about 750</td>
+</tr>
+<tr>
+<td>Sideways, with the wheel</td>
+<td>320×240</td>
+<td>iPod Video, iPod Classic, Cowon D2</td>
+<td>about 750</td>
+</tr>
+</tbody>
+</table>
+<p>The counts are from December 2026. The site has many more 320×240 and
+240×320 themes than themes for the bigger screens. It can also search by
+screen size: choose <em>Lcd size</em> in the search box at the bottom of its
+front page.</p>
+<p>For the sizes that suit your phone as you're holding it, choose <em>Browse
+Theme Files › Theme Sizes for This Screen</em>: it lists Rockbox's screen
+sizes, best fit first, with the players that have each and how many
+themes the site has for them.</p>
+<p>With <em>Own Theme in Landscape</em> on (<em>Theme Settings › Folkbox</em>), upright
+and sideways each keep their own theme, so a 240×320 theme upright and a
+320×240 one sideways, both with the wheel, make a good pair.</p>
 <h2 id="the-rater-layout">The Rater layout<a class="headerlink" href="#the-rater-layout" title="Permanent link">&para;</a></h2>
 <p>Folkbox's own layout, not a Rockbox skin, for rating a large collection
 quickly, for example to decide what to keep. Choose <strong>Rater</strong> in <em>Theme

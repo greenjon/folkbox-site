@@ -885,7 +885,7 @@ effect at once and is saved. Hold a setting for <em>Reset Setting</em> and to pu
 it on the Quick Screen or in Shortcuts (see <a href="../03-interface/#context-menus">The
 interface</a>).</p>
 <p><strong>Dimmed settings</strong> are ones Folkbox doesn't act on yet, mostly for screens
-and hardware Folkbox doesn't have (scrolling, peak meter, keyclick, voice,
+and hardware Folkbox doesn't have (scrolling, keyclick, voice,
 fonts). They can still be changed and are saved, so a <code>.cfg</code> file keeps
 them for a Rockbox player.</p>
 <p>This chapter goes through the menus, concentrating on what each setting
@@ -1003,8 +1003,10 @@ played: about a quarter of a second, or longer with crossfade on.</p>
   Runtime Data</em>, <em>Export/Import Modifications</em> and <em>Select directories to
   scan</em> (which chooses your music folder). See <a href="../06-database/">The
   database</a>.</li>
-<li><strong>Display</strong>: only <em>Default Codepage</em> (for tags without a text encoding) is
-  used; the rest is for player screens.</li>
+<li><strong>Display</strong>: <em>Default Codepage</em> (for tags without a text encoding) and
+  <em>Peak Meter</em> (for themes that draw one: how fast it falls, how long it
+  holds peaks and clips, and its scale and range) are used; the rest is
+  for player screens.</li>
 <li><strong>System</strong>: <em>Limits</em> (<em>Max Entries in File Browser</em>, <em>Max Playlist Size</em>)
   and <em>Use Shortcuts Menu Instead of Quick Screen</em>.</li>
 <li><strong>Startup/Shutdown</strong>:</li>
@@ -1050,7 +1052,10 @@ Settings set the colours and layout.</p>
   cabbiev2 and any you've installed. Tap one to load it; the one in use is
   highlighted, and the list stays open so you can try several. Each Rockbox
   theme shows how it fits the screen just now: its scale and how much of
-  the screen it covers, such as "3× · 84%".</li>
+  the screen it covers, such as "3× · 84%". <em>Theme Sizes for This Screen</em>, near
+  the end, lists the Rockbox screen sizes that would fit best, with the
+  players that have them (see <a href="../04-while-playing-screen/#choosing-a-theme-to-download">Choosing a theme to
+  download</a>).</li>
 </ul>
 <p>A theme made in several screen sizes (cabbiev2 comes in five) is one
   line. Folkbox uses whichever size covers the most of the screen, and
@@ -1088,7 +1093,8 @@ Settings set the colours and layout.</p>
 </tbody>
 </table>
 <p><em>Install Theme Package…</em> installs a Rockbox theme <code>.zip</code>; long press an
-  installed theme to delete it. <em>Other theme file…</em> loads a theme <code>.cfg</code> of
+  installed theme for <em>Screen Size</em> (see <a href="../04-while-playing-screen/">The While Playing
+  Screen</a>) or <em>Delete Theme</em>. <em>Other theme file…</em> loads a theme <code>.cfg</code> of
   your own, such as one saved with <em>Manage Settings › Save Theme Settings</em>.
 - <strong>While Playing Screen</strong>: the playing screen's layout: Cabbie, Big Art,
   Large, Minimal or Rater, then the Rockbox skins installed. See

@@ -1047,10 +1047,16 @@ draws its own menus, and can draw a Rockbox theme's While Playing Screen
 Settings set the colours and layout.</p>
 <ul>
 <li><strong>Browse Theme Files</strong>: Folkbox's bundled themes, then the Rockbox themes:
-  cabbiev2 at five screen sizes and any you've installed. Tap one to load
-  it; the one in use is highlighted, and the list stays open so you can try
-  several.</li>
+  cabbiev2 and any you've installed. Tap one to load it; the one in use is
+  highlighted, and the list stays open so you can try several. Each Rockbox
+  theme shows how it fits the screen just now: its scale and how much of
+  the screen it covers, such as "3× · 84%".</li>
 </ul>
+<p>A theme made in several screen sizes (cabbiev2 comes in five) is one
+  line. Folkbox uses whichever size covers the most of the screen, and
+  changes size when you turn the phone or show or hide the click wheel.
+  Colours and the font you've changed since loading the theme stay as you
+  set them.</p>
 <table>
 <thead>
 <tr>
@@ -1096,8 +1102,14 @@ Settings set the colours and layout.</p>
 - <strong>Line Separator</strong>: the lines between list rows: Auto, Off, or a
   thickness.
 - <strong>Colours</strong>: the colour picker for each colour (below).
-- <em>Font</em>, <em>Base Skin</em> and <em>Clear Backdrop</em> aren't available; a theme's
-  <code>.cfg</code> sets the font its skin uses.</p>
+- <strong>Font</strong>: lists Rockbox's fonts by height (the number in each name is
+  its height in the theme's pixels). Choosing one makes it the theme's
+  menu font at once, and the list stays open so you can try sizes one
+  after another. A theme that names its own menu font in its skin
+  (Cupertino does) keeps it, as in Rockbox.
+- <strong>Base Skin</strong>: the theme's status bar skin (<code>.sbs</code>), or the <em>Inbuilt
+  Status Bar</em> made from the Status Bar and UI Viewport settings.
+- <em>Clear Backdrop</em> isn't available.</p>
 <h3 id="colours">Colours<a class="headerlink" href="#colours" title="Permanent link">&para;</a></h3>
 <p><em>Theme Settings › Colours</em> has Rockbox's colour items: <em>Line Selector
 Colours</em> (<em>Primary</em>, <em>Secondary</em> and <em>Text Colour</em>: the bar's gradient and
@@ -1132,6 +1144,16 @@ doesn't have:</p>
   text.</li>
 <li><strong>Navigation at Bottom</strong>: moves each screen's title bar to the bottom of
   the screen.</li>
+<li><strong>Theme Scaling</strong>: how a Rockbox theme, drawn for a small screen, is
+  enlarged. <strong>Fill</strong> (the default) makes it as large as the space allows,
+  softening the pixel edges very slightly; <strong>Pixel Perfect</strong> enlarges it
+  only by whole steps (2×, 3×…), so every pixel stays exact but more of the
+  screen can be left empty.</li>
+<li><strong>Own Theme in Landscape</strong>: when on, landscape keeps theme settings of
+  its own: the theme, its colours, font and the rest of what <em>Save Theme
+  Settings</em> saves. Turn the phone and choose a theme or colours: the other
+  orientation keeps what it had. Landscape starts as a copy of portrait.
+  Off by default.</li>
 <li><strong>Click Wheel</strong>: shows a scroll wheel below the screen for one-thumb use,
   driven as Rockbox drives an iPod. Off by default. See <a href="../03-interface/#the-click-wheel">The click
   wheel</a>.</li>

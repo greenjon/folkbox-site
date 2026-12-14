@@ -1068,11 +1068,13 @@ again in <em>General Settings › Database › Select directories to scan</em>.<
 <h3 id="saving-the-current-playlist">Saving the current playlist<a class="headerlink" href="#saving-the-current-playlist" title="Permanent link">&para;</a></h3>
 <p><em>Current Playlist › Save Current Playlist</em> in the WPS context menu (or the
 catalogue's menu) asks for a name and saves the playlist into the catalogue
-as an <code>.m3u8</code> file. Queued tracks aren't saved.</p>
+as an <code>.m3u8</code> file. If a playlist with that name exists it asks before
+replacing it. Queued tracks aren't saved.</p>
 <h3 id="adding-to-a-saved-playlist">Adding to a saved playlist<a class="headerlink" href="#adding-to-a-saved-playlist" title="Permanent link">&para;</a></h3>
 <p><em>Add to Playlist…</em> in a track's or folder's context menu adds it to a
 playlist in the catalogue (including its subfolders), or to a new one,
-without touching what's playing.</p>
+without touching what's playing. Adding to an existing playlist appends to
+the file and leaves the rest of it as it was.</p>
 <h3 id="playlist-files">Playlist files<a class="headerlink" href="#playlist-files" title="Permanent link">&para;</a></h3>
 <p>Folkbox reads <code>.m3u</code> and <code>.m3u8</code> files as Rockbox does: one track per line,
 lines starting with <code>#</code> ignored, paths relative to the playlist's folder or
@@ -1094,7 +1096,7 @@ back to an audiobook or a long mix later.</p>
 <li><strong>Use one:</strong> <em>Recent Bookmarks</em> in the main menu (with <em>Maintain a List of
   Recent Bookmarks?</em> on), <em>Bookmarks</em> in a folder's or playlist's context
   menu, or tapping a <code>.bmark</code> file. Tap a bookmark to resume it and hold it
-  to delete it.</li>
+  to delete it (it asks first).</li>
 <li><em>Load Last Bookmark</em> asks whether to resume the last bookmark when you
   play a folder or playlist that has one. Choosing <em>Play</em> in a playlist's
   track list checks for a bookmark; tapping a track plays that track.</li>

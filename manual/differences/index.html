@@ -928,7 +928,11 @@ Anything new goes here in the same change that introduces it.</p>
   port of Rockbox's db_folder_select plugin over the music folder, and the
   list is matched as Rockbox's autoresumable() does.</li>
 <li><strong>Browse actions.</strong> Fonts and skins can't be picked from Browse Theme
-  Files' file list: a theme's <code>.cfg</code> sets them.</li>
+  Files' file list: a theme's <code>.cfg</code> sets them. Theme Settings › Font and
+  Base Skin list them instead: Font lists the built-in font pack and the
+  fonts packages installed, and stays open after a pick; Base Skin has an
+  Inbuilt Status Bar row first (<code>sbs: -</code>), which Rockbox's file browser
+  can't offer.</li>
 <li><strong>Language.</strong> Rockbox's 48 languages are built in, made from its own
   <code>.lang</code> files the way Rockbox builds <code>.lng</code> files, so strings a language
   doesn't translate stay English as in Rockbox. General Settings ›
@@ -956,9 +960,16 @@ Anything new goes here in the same change that introduces it.</p>
   Android's file picker for themes of your own.</li>
 <li><strong>Stored but unused.</strong> Most General and Theme settings are saved and
   written to <code>.cfg</code> files but don't change anything yet.</li>
+<li><strong><code>.cfg</code> header.</strong> Saved files say they were created by Folkbox, and give
+  the Rockbox revision the settings were taken from.</li>
 <li>
-<p><strong><code>.cfg</code> header.</strong> Saved files say they were created by Folkbox, and give
-  the Rockbox revision the settings were taken from.</p>
+<p><strong><code>.cfg</code> values.</strong> Numbers are clamped to each setting's range and unknown
+  choice names are ignored, as in Rockbox. Folkbox also clamps sound
+  settings, which Rockbox doesn't, and leaves a setting alone when its
+  number can't be read (Rockbox stores 0). Picking a Rockbox theme from
+  Theme Settings resets the theme settings first, as Rockbox does for files
+  in its themes folder; a theme <code>.cfg</code> opened with Browse .cfg Files is
+  loaded on top of the current settings.</p>
 </li>
 <li>
 <p><strong>File View.</strong> Sorting, Show Files, Show Filename Extensions, Show Path,
@@ -989,7 +1000,8 @@ Anything new goes here in the same change that introduces it.</p>
   touch screen has none for it. In Folkbox, with Repeat set to A-B, a row of
   A, B and A-B ✕ (clear) buttons appears above the controls. The markers are
   drawn on the progress bar as Rockbox does. The B marker is checked every
-  50 ms against Rockbox's 200 ms window.</li>
+  50 ms against Rockbox's 200 ms window. Previous on the first track beeps
+  instead of replaying it.</li>
 <li><strong>Party Mode.</strong> Rockbox's playing screen also refuses Play while paused.
   Folkbox lets a paused player resume, and locks pause, stop, seek and skip
   only while music plays. Playing from the database or a playlist file
@@ -1002,7 +1014,9 @@ Anything new goes here in the same change that introduces it.</p>
   no further effect. "Random" picks from <code>folder_advance_list.dat</code>, made by
   the Random Folder Advance plugin, as in Rockbox; without it, it moves to
   the next folder. A "folder playlist"
-  means every track came from the same folder (Rockbox's <code>dirplay</code> flag).</li>
+  means every track came from the same folder (Rockbox's <code>dirplay</code> flag).
+  Next folder wraps round the whole music folder, so it can reach folders
+  Rockbox's search never visits.</li>
 <li><strong>FF/RW.</strong> The acceleration follows Rockbox's <code>ffwd_rew()</code>, but steps
   repeat every 150 ms of holding (the UI's rate), not at Rockbox's button
   repeat rate.</li>
@@ -1012,8 +1026,7 @@ Anything new goes here in the same change that introduces it.</p>
   Rockbox uses the Default Codepage setting.</li>
 <li><strong>Automatic Resume.</strong> Resume points are kept per file in Folkbox. Rockbox
   keeps them in the database (<code>tagcache</code>), so there only database tracks get
-  them. "In custom directories only" behaves like "No", because there's no
-  directory list setting yet.</li>
+  them.</li>
 <li><strong>Resume.</strong> The saved playlist is restored when the app starts, not at
   boot. Tracks opened with "Open with" from another app may be unreadable
   after a restart, because Android's temporary permission expires; they are
@@ -1048,6 +1061,9 @@ Anything new goes here in the same change that introduces it.</p>
   Folkbox does what the clean shutdown does to playback: stop (with the stop
   fade), save the resume point and end the playback service, which removes
   the notification. The app's screen, if open, stays.</li>
+<li><strong>Boot.</strong> What Rockbox does at boot (the "Started" line in the playback
+  log, Start Sleep Timer on Boot) happens once each time the app's process
+  starts.</li>
 <li><strong>On the charger.</strong> Rockbox checks for USB and the charger. Folkbox asks
   Android whether the phone is charging (USB charging counts).</li>
 <li><strong>Key presses.</strong> For the sleep timer and Idle Poweroff, any player command
@@ -1068,7 +1084,11 @@ Anything new goes here in the same change that introduces it.</p>
 <li><strong>Bookmark details.</strong> The byte offset is written as 0, and Folkbox resumes
   by time. Pitch and speed are saved and restored as in Rockbox.</li>
 <li><strong>Bookmark list actions.</strong> Rockbox offers Resume or Delete from a context
-  menu. In Folkbox you tap to resume and hold to delete.</li>
+  menu. In Folkbox you tap to resume and hold to delete; deleting asks first,
+  as Rockbox does.</li>
+<li><strong>Long bookmark names.</strong> A bookmark file is named after its folder's full
+  path. If that name is longer than 255 bytes, "Bookmark Failed" is shown;
+  Rockbox fails at its own path-length limit instead.</li>
 <li><strong>"Ask" prompts.</strong> They appear only when Folkbox's screen is connected to
   the player. Stopping from the notification or a headset doesn't ask.</li>
 </ul>
@@ -1171,7 +1191,18 @@ Anything new goes here in the same change that introduces it.</p>
   tries a direct move first and then copy and delete, as Rockbox tries rename
   first. There's no "Copying..." or "Deleting..." progress and no way to
   cancel. A failure shows "Paste Failed" (and so on) without Rockbox's error
-  number.</li>
+  number. Pasting a folder over one with the same name merges into it, as in
+  Rockbox; a file being replaced is deleted before the new one is copied in.</li>
+<li><strong>Safe saving.</strong> Settings, shortcuts, bookmarks and theme files in Folkbox's
+  own storage are written to a temporary file that then replaces the old one,
+  as Rockbox does for <code>config.cfg</code>. Playlists and <code>.scrobbler.log</code> on the card
+  are written the same way through Android's storage framework, which has no
+  atomic replace: a crash between removing the old file and renaming the new
+  one leaves the new contents in <code>&lt;name&gt;.tmp</code>. Add to Existing Playlist keeps
+  the file's lines as they were and adds the new tracks at the end, in the
+  playlist's own line endings, encoding and path style.</li>
+<li><strong>File View.</strong> Only <code>.cfg</code>, <code>.cue</code> and <code>.bmark</code> files are opened, and only
+  their first 1 MiB is read.</li>
 <li><strong>Names.</strong> Rename and Create Directory use a text field rather than
   Rockbox's on-screen keyboard.</li>
 <li><strong>Properties.</strong> Selecting a line doesn't open it full screen. For a folder,
@@ -1198,7 +1229,15 @@ Anything new goes here in the same change that introduces it.</p>
   finishes. A scan saves its progress every 250 newly read files; if
   Folkbox is closed mid-scan, the scan carries on at the next start without
   reading those files again. "Auto Update" updates the database each time
-  Folkbox starts (Rockbox: at boot).</li>
+  Folkbox starts (Rockbox: at boot). If a folder can't be read (the card is
+  missing or the folder permission was lost), the scan stops and the old
+  database and its statistics are kept unchanged; the Database screen says
+  so.</li>
+<li><strong>Initialize Now.</strong> It asks before starting, with a warning that ratings and
+  play counts will be erased. Rockbox starts at once.</li>
+<li><strong>All tracks sorted by album.</strong> Album lists offer it as in Rockbox, but the
+  tracks use the track list's own format and order within each album, so
+  discs may not be grouped exactly as Rockbox groups them.</li>
 <li><strong>Runtime data.</strong> Play count, rating, play time and last played follow
   Rockbox's rules (Gather Runtime Data, the 15 s rule, autoscore, the
   last-played serial, kept on Update Now and lost on Initialize Now). A file
@@ -1209,6 +1248,7 @@ Anything new goes here in the same change that introduces it.</p>
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (<code>/Music/...</code>), so a changelog
   from a Rockbox player matches when the music sits at the same path.
+  Imported ratings above 10 are lowered to 10.
   <code>comment</code> and <code>grouping</code> are written empty because Folkbox's database
   doesn't keep them, <code>lastoffset</code> is 0, and <code>lastelapsed</code> comes from
   Folkbox's Automatic Resume points (and goes back into them on import).</li>
@@ -1242,7 +1282,9 @@ Anything new goes here in the same change that introduces it.</p>
   separate lastfm_scrobbler_viewer plugin.</li>
 <li><strong>Alarm Clock.</strong> It counts down only while its screen is showing, so it
   keeps the phone's screen on while it waits (a Rockbox player sits in the
-  plugin the same way). Touch uses the plugin library's 3x3 grid.</li>
+  plugin the same way). If the screen is turned off, Android may stop the
+  app before the alarm time, and the alarm then doesn't sound. Touch uses
+  the plugin library's 3x3 grid.</li>
 </ul>
 <h2 id="interface">Interface<a class="headerlink" href="#interface" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1300,9 +1342,11 @@ Anything new goes here in the same change that introduces it.</p>
   one (Line Padding Auto: a third of an inch). Differences: a long
   selected line is cut off rather than scrolled; a line with a second line
   (Now Playing's track, Track Info's label and value) draws both in one
-  item; the scroll bar and the screens that aren't lists (the While
-  Playing Screen's own layouts, dialogs, the Pitch and EQ screens) are
-  still Folkbox's. Folkbox's list icons stand for Rockbox's nearest
+  item; the screens that aren't lists (the While Playing Screen's own
+  layouts, dialogs, the Pitch and EQ screens) are still Folkbox's. The
+  scroll bar is Rockbox's, in the theme's pixels beside the lines; the
+  lines are narrowed for it even when the list doesn't scroll (Rockbox
+  then only indents them, on the left). Folkbox's list icons stand for Rockbox's nearest
   (folder, audio, playlist, wrench for submenus and config files, the
   menu-setting icon for other items), not each menu item's own. The title
   is the list's first line with the screen's menu icon, and tapping it goes
@@ -1313,18 +1357,31 @@ Anything new goes here in the same change that introduces it.</p>
 </li>
 <li><strong>Theme-drawn list items (<code>%Lb</code>).</strong> A status bar that draws list items
   with its labelled viewports draws Folkbox's list lines, as Rockbox's
-  skinned lists do. Differences: <code>%LT</code> and <code>%LI</code> give only the item's own
-  text and icon (a neighbour's, <code>%LT(-1)</code> and the like, gives nothing,
-  since a line doesn't know the others); a tiled list (<code>%Lb(…, tile)</code>)
-  has its items one to a line rather than in a grid; <code>%LR</code> is the item's
-  place in the list rather than its line on the screen; the <code>%LB</code> scroll
-  bar isn't drawn (Folkbox's own is). Items are drawn once, not redrawn
-  for scrolling text. <code>%Li</code> gives the icon Rockbox's matching
+  skinned lists do; as there, outside an item <code>%LT</code>, <code>%LI</code> and <code>%LN</code> give
+  the selected item's. Lines with more than one line of text or a value
+  (Track Info, Properties, bookmarks, Folkbox's lines with a second line)
+  are drawn the usual way, as Rockbox doesn't skin multi-line lists; so
+  are lines showing a value at the right, which Rockbox's lists don't
+  have. The main menu's Now Playing leaves out the track under it, so
+  it's one item, as in Rockbox. Differences: <code>%LT</code> and <code>%LI</code> give only the item's own (or the
+  selected item's) text and icon (a neighbour's, <code>%LT(-1)</code> and the like,
+  gives nothing, since a line doesn't know the others); a tiled list
+  (<code>%Lb(…, tile)</code>) has its items one to a line rather than in a grid;
+  <code>%LR</code> is the item's place in the list rather than its line on the
+  screen; the <code>%LB</code> scroll bar isn't drawn (Folkbox's own is). Items are
+  drawn once, not redrawn for scrolling text, and each starts from its
+  viewports' own colours: a <code>%Vf</code> or <code>%Vb</code> one item sets doesn't carry to
+  the next, as it can in Rockbox. Disabled lines aren't greyed. A <code>%Lb</code>
+  with no height (<code>-</code>) uses the list's line height; Rockbox draws no
+  items. TalkBack's focus and explore-by-touch use the lines as drawn,
+  however short (Android's usual 48 dp minimum touch area isn't applied
+  inside a theme). <code>%Li</code> gives the icon Rockbox's matching
   menu has, by screen. <code>%cs</code> gives the screen as Rockbox's nearest one.</li>
 <li><strong>Theme-drawn Quick Screen (<code>%QT</code>).</strong> A status bar with <code>%QT</code> draws the
   Quick Screen itself, as in Rockbox: Folkbox draws nothing over it, taps
   that miss the status bar's touch regions change items by where they land
-  on the theme's screen, and the wheel works as usual. An item with no
+  on the theme's screen (taps beside it do nothing), and the wheel works
+  as usual. An item with no
   setting reads "ERR", as in Rockbox. For TalkBack, the four items are
   still there, unseen, where Folkbox would draw them.</li>
 <li><strong>Splashes and Yes/No in a theme.</strong> Messages Rockbox shows as a splash
@@ -1332,11 +1389,14 @@ Anything new goes here in the same change that introduces it.</p>
   front, they're Rockbox's splash box (the UI viewport's font and colours,
   bordered, centred; over the whole screen on the While Playing Screen),
   for two seconds or three and a half for longer ones, rather than until
-  the next screen update. A Yes/No question's message lines are the
+  the next screen update. Rockbox keeps a splash box from shrinking
+  between splashes on one screen; each of Folkbox's is its own size.
+  TalkBack reads the message. A Yes/No question's message lines are the
   theme's text too; Yes and No are list lines to tap, as elsewhere.</li>
 <li><strong>Pitch and the Graphical EQ in a theme.</strong> As in Rockbox, they turn the
   theme off: the whole theme screen, no status bar, title or backdrop, in
-  the Foreground and Background colours and the UI font. Back or the
+  the Foreground and Background colours and the UI font, and the status
+  bar's touch regions off. Back or the
   wheel's Menu leaves the EQ. Folkbox's extras stay, in the theme's
   colours: the EQ's step buttons, and each band's line being tappable.
   The pitch screen's small arrow icons aren't drawn.</li>
@@ -1454,8 +1514,33 @@ Anything new goes here in the same change that introduces it.</p>
 <li>The wheel is hidden while TalkBack is on.</li>
 <li><strong>Rockbox skins (<code>.wps</code>).</strong> A <code>wps:</code> setting naming a skin file draws
   it as Rockbox does, into a virtual screen of the skin's size (from its
-  backdrop, its file name or its viewports), scaled up by a whole number
-  to fill the space above the click wheel, or the screen without it.
+  backdrop, its file name or its viewports), scaled to fill the space
+  above the click wheel, or the screen without it, and centred. Rockbox
+  draws 1:1 on its own LCD. Folkbox's Theme Scaling setting chooses how:
+  Fill (the default) scales by the largest factor that fits, keeping a
+  whole number when one is within 4%, and draws a fractional scale "sharp
+  bilinear" (nearest neighbour up to the next whole number, then filtered
+  down), so only the screen pixel at each LCD pixel's edge is blended;
+  Pixel Perfect scales by a whole number only. A screen smaller than the
+  theme is filtered down in both modes.</li>
+<li>Text in a skin is drawn with the theme's bitmap font at the theme's
+    scale, as on a Rockbox player, so Android's font size setting doesn't
+    change it; Fill scaling is the way to make it bigger. TalkBack still
+    reads every line.</li>
+<li>Theme <code>.cfg</code> files whose names differ only in a screen size
+    ("cabbiev2 320x240", "x.240x320x16") are one theme, listed once in
+    Browse Theme Files with its scale and coverage. Folkbox uses the size
+    that covers the most of the space (one that needn't shrink, if any),
+    and switches when the space changes shape; the new size's settings
+    load except those changed since the old size loaded. A Rockbox player
+    has one screen and one size.</li>
+<li>Theme Settings › Folkbox › Own Theme in Landscape (off by default)
+    keeps Rockbox's theme settings (those Save Theme Settings writes)
+    apart for portrait and landscape: turning the phone saves the
+    outgoing set and loads the other (filesDir/theme-portrait.cfg,
+    theme-landscape.cfg). Landscape starts as a copy of portrait. Turned
+    off, the settings in use stay; turned back on, each orientation's
+    last set comes back.
   Rockbox's own skin parser reads the file. Differences:</li>
 <li>With the status bar showing on the While Playing Screen (<code>%we</code>, or the
     Status Bar setting when the skin has neither <code>%we</code> nor <code>%wd</code>), the skin
@@ -1478,8 +1563,10 @@ Anything new goes here in the same change that introduces it.</p>
     old prefixes (<code>&amp;action</code> for <code>repeat_press</code>, <code>*</code> long press, <code>!</code> reverse
     bar, <code>^</code> allow while locked) are read as Rockbox before 3.8 did.</li>
 <li>Radio and recording tags (<code>%tp</code>, <code>%Rp</code>, <code>%tf</code>, <code>%Tn</code> and the like) are
-    those of a player without them. <code>%VB</code> draws the viewport like any
-    other (Folkbox redraws the whole screen each time). Peak meters
+    those of a player without them. <code>%VB</code> viewports draw on the backdrop,
+    which later viewports' clears show, as in Rockbox; since Folkbox redraws
+    the whole screen each time, what they drew is gone from the backdrop
+    once they're hidden. Peak meters
     (<code>%pm</code>, <code>%pL</code>, <code>%pR</code>) and <code>%Vp</code> aren't drawn yet.</li>
 <li>A-B and cue markers aren't drawn on <code>%pb</code> bars.</li>
 <li><code>%bv</code> (battery voltage) and <code>%bt</code> (battery time) show "?"; <code>%lh</code> (disk
@@ -1555,7 +1642,8 @@ Anything new goes here in the same change that introduces it.</p>
   Top), so a <code>.cfg</code> without a Status Bar line gives Bottom. The Files and
   Database title bars' ▶ button appears only with the Status Bar off.</li>
 <li><strong>Scroll bar.</strong> Scroll Bar (Off, Left, Right) and Scroll Bar Width work
-  on every list, with the width in dp (at least 4) rather than pixels. On
+  on every list, with the width in dp (at least 4) rather than pixels
+  outside a theme (a theme's are its own pixels). On
   a touchscreen the thumb can be dragged; a touch must start on the thumb,
   so taps elsewhere along the edge still reach the list. While dragging, a
   bubble shows the first letter of the top line in Files, the Database's
@@ -1574,6 +1662,9 @@ Anything new goes here in the same change that introduces it.</p>
   estimate. Running Time counts while Folkbox's playback service is running,
   not while the phone is on; it resets when the charger is unplugged, as in
   Rockbox.</li>
+<li><strong>About screen links.</strong> About Folkbox has two lines Rockbox's doesn't: Website
+  (folkbox.greenjon.com) and Donate (the maintainer's PayPal page). Each opens
+  the link in the browser; nothing else in Folkbox goes online.</li>
 <li><strong>Quick Screen.</strong> It shows Rockbox's four configurable items and uses
   Rockbox's touchscreen rule (a tap in the top, left, right or bottom third
   changes that item; anywhere else leaves), drawn as text rather than with

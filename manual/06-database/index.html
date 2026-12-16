@@ -846,10 +846,20 @@ player (the paths match when the music sits at the same path on both, such
 as <code>/Music/...</code>), or for your own scripts to read. The Rater layout writes
 this file after every rating.</p>
 <h2 id="your-own-menus">Your own menus<a class="headerlink" href="#your-own-menus" title="Permanent link">&para;</a></h2>
-<p>Rockbox's <code>tagnavi.config</code> includes a <code>tagnavi_custom.config</code> for menus of
-your own (the <strong>Custom menu</strong> item). Folkbox looks for that file in its
-private app storage, which release builds give no way to reach yet, so the
-Custom menu is empty for now.</p>
+<p>The database menus are written in Rockbox's <code>tagnavi</code> language, and you can
+add your own as in Rockbox. Rockbox keeps these files in <code>/.rockbox/</code>;
+Folkbox looks for them at the top of your music folder:</p>
+<ul>
+<li><strong><code>tagnavi_custom.config</code></strong> adds menus to the stock ones. Start it with
+  <code>%menu_start "custom" "My menus"</code> and it appears as the <strong>Custom menu</strong>
+  item of the Database's main menu. The item is hidden while the file is
+  missing.</li>
+<li><strong><code>tagnavi_user.config</code></strong> replaces the stock menus completely. Copy
+  Rockbox's own <code>tagnavi.config</code> as a starting point.</li>
+</ul>
+<p>Folkbox reads them the first time you open the Database after it starts.
+To see an edit without restarting Folkbox, add a menu entry such as
+<code>"Reload menus" -&gt; %reload</code> and pick it, as in Rockbox.</p>
 
 
 

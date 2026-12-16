@@ -1528,7 +1528,8 @@ Anything new goes here in the same change that introduces it.</p>
 <li>The wheel is hidden while TalkBack is on.</li>
 <li><strong>Rockbox skins (<code>.wps</code>).</strong> A <code>wps:</code> setting naming a skin file draws
   it as Rockbox does, into a virtual screen of the skin's size: its
-  backdrop's, else a size in its file name, else one in its theme's or
+  backdrop's, else a size in its file name, else its theme's <code>backdrop:</code>
+  picture's if the viewports fit it, else one in its theme's or
   package's name (<code>Snappy-Touch-480x800</code>) that holds what it draws, else
   the smallest Rockbox screen that holds its viewports, its <code>%x</code> images and
   the theme's "ui viewport". It's scaled to fill the space
@@ -1556,8 +1557,9 @@ Anything new goes here in the same change that introduces it.</p>
     Browse Theme Files with its scale and coverage. Folkbox uses the size
     that covers the most of the space (one that needn't shrink, if any),
     and switches when the space changes shape; the new size's settings
-    load except those changed since the old size loaded. A Rockbox player
-    has one screen and one size.</li>
+    load except those changed since the old size loaded, and a theme
+    setting only the old size's file had goes back to its default. A
+    Rockbox player has one screen and one size.</li>
 <li>Browse Theme Files › Theme Sizes to Download lists the screen
     sizes Rockbox's theme site has players for (240 pixels each way or
     more), ordered by how much of the theme's space each would cover just
@@ -1596,7 +1598,8 @@ Anything new goes here in the same change that introduces it.</p>
     those of a player without them. <code>%VB</code> viewports draw on the backdrop,
     which later viewports' clears show, as in Rockbox; since Folkbox redraws
     the whole screen each time, what they drew is gone from the backdrop
-    once they're hidden.</li>
+    once they're hidden. Over a backdrop picture, a <code>%VB</code> viewport's own
+    clear shows the picture, where Rockbox fills the background colour.</li>
 <li><code>%Vp</code> (the playlist viewer) lists tracks in playlist order. With
     Repeat One, Rockbox shows the current track on every line; Folkbox
     shows the playlist. The line after the current track is the next one

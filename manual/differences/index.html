@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../assets/manual.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1148,6 +1148,12 @@ Anything new goes here in the same change that introduces it.</p>
 <li><strong>Playing time.</strong> Durations come from each track's tags (read by Rockbox's
   metadata parser). Rockbox uses the lengths it already has in its playlist
   buffer.</li>
+<li><strong>Tracks that can't be played.</strong> The playlist viewer and the Playlist panel
+  put Rockbox's <code>(ERR)</code> before a track that was missing or wouldn't play when
+  it was tried. Rockbox never tries a marked track again until the playlist is
+  reloaded. Folkbox does, and the mark goes when the track opens, so a
+  playlist recovers when its card comes back. TalkBack reads the mark as
+  written rather than saying "Bad track".</li>
 <li><strong>Queued tracks in the viewer.</strong> They aren't drawn with Rockbox's separate
   queued icon.</li>
 <li><strong>Sort Playlist.</strong> A Folkbox addition, in the playlist viewer's track menu
@@ -1204,7 +1210,8 @@ Anything new goes here in the same change that introduces it.</p>
 <li><strong>File View.</strong> Only <code>.cfg</code>, <code>.cue</code> and <code>.bmark</code> files are opened, and only
   their first 1 MiB is read.</li>
 <li><strong>Names.</strong> Rename and Create Directory use a text field rather than
-  Rockbox's on-screen keyboard.</li>
+  Rockbox's on-screen keyboard. Rename refuses a name another file has in
+  different capitals, since Android's storage treats them as the same.</li>
 <li><strong>Properties.</strong> Selecting a line doesn't open it full screen. For a folder,
   the "[Show Track Info]" line (the number of audio files) doesn't open
   Rockbox's combined track info.</li>

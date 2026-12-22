@@ -918,6 +918,15 @@ Android, so it applies to headphones, speaker and Bluetooth alike.</p>
     parameter.</li>
 <li><em>Save EQ Preset</em> and <em>Browse EQ Presets</em> save and load <code>.cfg</code> files with
     only the EQ in them.</li>
+<li><strong>Headphone presets from AutoEq.</strong> <a href="https://autoeq.app">AutoEq</a> has
+    corrections for thousands of headphones. Choose your headphones there
+    and pick Rockbox as the equalizer app; load the <code>.cfg</code> it gives you with
+    <em>Browse EQ Presets</em>. <em>Browse EQ Presets</em> also takes AutoEq's
+    <code>ParametricEQ.txt</code> (the Equalizer APO format) as it is: its Preamp
+    becomes Precut and its first ten shelf and peak filters become the
+    bands. Filters past the tenth, switched off, or of other kinds (high and
+    low pass) are left out, and values beyond the EQ's limits (±24 dB gain,
+    Q up to 6.4) are held at the limit. Loading either one turns the EQ on.</li>
 <li><strong>Dithering</strong>: adds a little noise when reducing the bit depth, for
   smoother quiet passages.</li>
 <li><strong>Haas Surround</strong>: a delay-based stereo widening effect.</li>
@@ -925,6 +934,15 @@ Android, so it applies to headphones, speaker and Bluetooth alike.</p>
   speakers and earbuds.</li>
 <li><strong>Auditory Fatigue Reduction</strong>: gently tames harsh high frequencies.</li>
 <li><strong>Timestretch</strong>: lets the pitch screen change speed and pitch separately.</li>
+<li><strong>Sound Settings per Output</strong> (after Timestretch; in Native, <em>Sound ›
+  Outputs</em>): keeps a separate set of sound settings for the speaker, wired
+  headphones, Bluetooth and USB, and switches to the right one when the
+  output changes. A message such as "Bluetooth sound settings" says which
+  set is in use. Any change you make is kept in the set in use; an output
+  you haven't used yet starts with the settings in use when it first
+  appears. A set holds what <em>Save Sound Settings</em> saves, plus the EQ, but
+  not the volume (Android keeps a volume for each output itself) or
+  <em>Channel Configuration</em>. Off by default.</li>
 <li><strong>Compressor</strong>: evens out loud and quiet passages (<em>Threshold</em>,
   <em>Makeup Gain</em>, <em>Ratio</em>, <em>Knee</em>, <em>Attack Time</em>, <em>Release Time</em>).</li>
 </ul>
@@ -959,6 +977,19 @@ played: about a quarter of a second, or longer with crossfade on.</p>
   list).</li>
 <li><strong>Cuesheet Support</strong>: read cuesheets (embedded or <code>.cue</code> files) and treat
   their sub-tracks as tracks.</li>
+<li><strong>Pause on Headphone Unplug</strong>: what happens when wired, USB or Bluetooth
+  headphones disconnect: <em>Off</em> (keep playing, out of the phone's speaker),
+  <em>Pause</em> (the default) or <em>Pause and Resume</em> (pause, and play again when
+  headphones connect).</li>
+<li><strong>Disable resume on startup if phones unplugged</strong>: with <em>Start Screen</em> set
+  to <em>Resume Playback</em>, playback starts by itself only when headphones are
+  connected.</li>
+<li><strong>Play When Bluetooth Connects</strong>: start playing when a Bluetooth device
+  connects while Folkbox is paused with something in the playlist, for
+  example when the phone joins the car. <em>Any Device</em>, or <em>This Device</em>: the
+  Bluetooth device connected when you choose it (a message names it;
+  connect it first). Off by default. It works while Folkbox is running,
+  even in the background, but doesn't start Folkbox when it's closed.</li>
 <li><strong>Skip Length</strong>: what next/previous do: skip a track, jump a set time
   inside the track, or skip to the outro.</li>
 <li><strong>Prevent Track Skipping</strong>: next/previous only work inside the track.</li>
@@ -1020,6 +1051,9 @@ played: about a quarter of a second, or longer with crossfade on.</p>
     after <em>Default Sleep Timer Duration</em>. <em>Start Sleep Timer on Boot</em> and
     <em>Restart Sleep Timer on Keypress</em> work as in Rockbox; a touch on
     Folkbox or any player control counts as a key press.</li>
+<li><em>Sleep Timer Fade-Out</em> (Folkbox's own, off by default): over the sleep
+    timer's last 10 seconds, 30 seconds or minute, the music fades out
+    before it stops.</li>
 <li><em>Show Shutdown Message</em>.</li>
 <li><strong>Bookmarking</strong>: see <a href="../05-playlists-and-bookmarks/#bookmarks">Bookmarks</a>.</li>
 <li><strong>Automatic Resume</strong>: see
@@ -1180,7 +1214,12 @@ doesn't have:</p>
     Normal or High.</li>
 <li><strong>Rater: Skip Rated Tracks</strong>, <strong>Rater: Next Track After Rating</strong>: the
   <a href="../04-while-playing-screen/#the-rater-layout">Rater layout</a>'s two
-  settings, also in its context menu. On by default.</li>
+  settings, also in its context menu. On by default. Native has them in
+  <em>Settings › Playback › Ratings</em>, under its own <strong>Rating Mode</strong> switch.</li>
+<li><strong>Online Info</strong>: lyrics, and artist, album and song information, looked
+  up online. Off by default; while it's off, Folkbox never goes online. In
+  Native it is under <em>Settings › Library and files</em>. See <a href="../09-advanced/#online-info">Online
+  Info</a>.</li>
 </ul>
 <h2 id="time-date">Time &amp; Date<a class="headerlink" href="#time-date" title="Permanent link">&para;</a></h2>
 <p>Not available: the phone keeps the time.</p>
@@ -1196,6 +1235,26 @@ format. <em>Manage Settings</em> works with <code>.cfg</code> files you keep you
 <li><strong>Save .cfg File</strong>: every setting.</li>
 <li><strong>Save Sound Settings</strong>, <strong>Save Theme Settings</strong>: only those settings.</li>
 <li><strong>Reset Settings</strong>: every setting back to its default (asks first).</li>
+<li><strong>Back Up Everything</strong>: one <code>.zip</code> file with your settings (including
+  theme sizes and Sound Settings per Output), ratings and play counts
+  (<code>database_changelog.txt</code>), the playlists in your Playlist Catalogue, your
+  smart playlists (<code>tagnavi_custom.config</code>), the playing queue (<code>current_playlist.m3u8</code>), bookmarks, shortcuts, the
+  plugins' settings and the playback log. Everything in it is in Rockbox's
+  own formats, so you can open it and use the files elsewhere. Save it
+  somewhere off the phone, for example in a cloud folder.</li>
+<li><strong>Restore From Backup</strong>: loads such a file (asks first).</li>
+<li>Settings, bookmarks and shortcuts are replaced by the backup's.</li>
+<li>Ratings and play counts are taken as <em>Import Modifications</em> takes
+    them: only for tracks in the database whose ratings haven't changed
+    since your last scan. If there's no database yet, scan your music folder
+    first, then restore again.</li>
+<li>Playlists are only added: one with the same name as a playlist you
+    already have is left alone, so nothing of yours is overwritten. The
+    playing queue comes back as the playlist <code>current_playlist.m3u8</code>.</li>
+<li>Smart playlists are only added too, by name. Other lines in the
+    backup's <code>tagnavi_custom.config</code> (database menus you wrote yourself)
+    aren't restored; the file is in the backup if you want them.</li>
+<li>The playback log is restored only if there's none.</li>
 </ul>
 <p>Files saved here can be loaded by a Rockbox player, and Rockbox's <code>.cfg</code>
 files load in Folkbox. Settings one side doesn't have are ignored. Android's

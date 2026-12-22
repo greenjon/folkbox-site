@@ -546,6 +546,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#online-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online Info
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settings-files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -727,6 +738,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#online-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online Info
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#settings-files" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -840,7 +862,47 @@ Random Folder Advance's <code>folder_advance_list.dat</code>, and each plugin's
 settings (<code>lastfm_scrobbler.cfg</code>, <code>lrcplayer.cfg</code>).
 Uninstalling Folkbox deletes these. To keep your settings, save them with
 <em>Manage Settings › Save .cfg File</em> first, and your ratings and play counts
-with <em>Export Modifications</em>.</p>
+with <em>Export Modifications</em>. Online Info's cache is kept in Folkbox's cache
+folder instead, where Android may clear it when space runs low.</p>
+<h2 id="online-info">Online Info<a class="headerlink" href="#online-info" title="Permanent link">&para;</a></h2>
+<p>Folkbox can look up lyrics, and information about the artist, album and
+song, online. This is off by default, and while it's off Folkbox never
+goes online. Turn it on with <strong>Online Info</strong>: in Native under <em>Settings ›
+Library and files</em>, in Classic at the end of <em>Theme Settings › Folkbox</em>.
+Rockbox has nothing like it.</p>
+<p><strong>What it does:</strong></p>
+<ul>
+<li><strong>Lyrics.</strong> When the phone has no lyrics for a track (no <code>.lrc</code> or
+  <code>.txt</code> file and no lyrics tag), Native's <em>Lyrics</em> button and the LRC
+  Player plugin get them from <a href="https://lrclib.net">LRCLIB</a>, timed if
+  LRCLIB has timed lyrics. The screen then says "Lyrics from LRCLIB". Your
+  own lyrics files always come first, and nothing is written into your
+  music folder.</li>
+<li><strong>Artist, album and song.</strong> A few facts from
+  <a href="https://musicbrainz.org">MusicBrainz</a> (where the artist is from, the
+  years they were active, genres, the first release date, the song's
+  composers and lyricists) and the introduction of the Wikipedia article,
+  in Folkbox's language when Wikipedia has it, otherwise in English.
+  <strong>Read more on Wikipedia</strong> and <strong>Open in MusicBrainz</strong> open the full
+  pages in your browser. A track whose tags carry its MusicBrainz ID (as
+  MusicBrainz Picard writes them) is matched exactly; other tracks are
+  matched by their names.</li>
+</ul>
+<p><strong>Where to find it:</strong></p>
+<ul>
+<li>Native: the globe button at the top of Now Playing, <em>Online Info</em> in a
+  track's menu, and the globe button on an artist's or album's page.</li>
+<li>Classic: <em>Online Info</em> in the While Playing Screen's context menu, and
+  in the context menu of a track in the file browser or the playlist
+  viewer.</li>
+</ul>
+<p><strong>What is sent:</strong> the artist, album and track names, and the track's
+length, to LRCLIB, MusicBrainz, Wikidata and Wikipedia, only when you open
+the lyrics or the info screen. Answers are kept on the phone for 30 days
+(7 days when nothing was found), so each one is looked up once. <strong>Clear
+Online Cache</strong>, at the bottom of the info screen, forgets them all.</p>
+<p>The Wikipedia text is available under the Creative Commons
+Attribution-ShareAlike licence (CC BY-SA 4.0).</p>
 <h2 id="settings-files">Settings files<a class="headerlink" href="#settings-files" title="Permanent link">&para;</a></h2>
 <p>Folkbox saves settings in Rockbox's <code>.cfg</code> format: plain text, one setting
 per line, written <code>name: value</code>, with lines starting with <code>#</code> ignored.</p>

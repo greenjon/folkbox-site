@@ -696,6 +696,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#online-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online Info
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -867,6 +878,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#online-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online Info
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -911,6 +933,19 @@ Anything new goes here in the same change that introduces it.</p>
   (shown as "7 / 15") rather than in dB. Rockbox's software volume stays at
   0 dB. Volume isn't written to or read from <code>.cfg</code> files, and it has no
   Reset Setting (Reset Settings leaves it alone).</li>
+<li><strong>Back Up Everything and Restore From Backup.</strong> Folkbox additions at the end of Manage
+  Settings (English titles only); Rockbox has no backup of its own. The <code>.zip</code> holds
+  Rockbox-format files only: <code>config.cfg</code>, the theme-size and per-output <code>.cfg</code> files, the
+  plugins' <code>.cfg</code> files, <code>shortcuts.txt</code>, bookmarks, the playback log, a freshly exported
+  <code>database_changelog.txt</code>, the Playlist Catalogue's playlists, <code>tagnavi_custom.config</code> and
+  the playing queue as <code>current_playlist.m3u8</code>. Folkbox's own files (the database, the
+  resume state, the Online Info cache) aren't in it. Restore replaces settings (every
+  setting from <code>config.cfg</code>, the rest at defaults, as Reset Settings then loading it would),
+  bookmarks and shortcuts, imports the changelog as Import Modifications does, and adds
+  playlists, smart playlists (from Folkbox's block only) and logs only where none of that
+  name exist. After a restore the active output's sound settings come from its restored
+  per-output set, and Play When Bluetooth Connects: This Device goes back to Off if no
+  device is remembered on this phone.</li>
 <li><strong>Maximum Volume Limit.</strong> Dropped: Android's media volume can't be capped,
   since the phone's volume keys go past any limit. It isn't in Sound
   Settings and isn't saved or loaded.</li>
@@ -970,12 +1005,18 @@ Anything new goes here in the same change that introduces it.</p>
   (<code>app/src/main/res/values/strings*.xml</code>), looked up in the language
   Rockbox's strings are in rather than the phone's. Its translations
   (<code>values-&lt;language&gt;/</code>) are unreviewed machine-translation drafts that use
-  each language's Rockbox terms; the licence notice in About Folkbox stays
-  in English. Right-to-left languages
+  each language's Rockbox terms; the licence notice in About Folkbox and the
+  skin checker's per-line notes for theme authors ("line N: %x isn't
+  supported here") stay in English. Right-to-left languages
   show their text right to left, but lists aren't mirrored as Rockbox
   mirrors them.
   Browse .cfg Files and Browse EQ Presets open Android's file picker. There is
-  no bundled EQ preset folder. Browse Theme Files lists Folkbox's own themes
+  no bundled EQ preset folder. Both also take AutoEq's <code>ParametricEQ.txt</code>
+  (Equalizer APO's format), which Rockbox doesn't read: Preamp becomes Precut
+  (a positive Preamp gives 0), the first ten switched-on shelf and peak
+  filters become the ten bands, other filters (pass, notch) are left out,
+  values are held to Rockbox's ranges, unused bands are flat, and the EQ is
+  turned on. Browse Theme Files lists Folkbox's own themes
   (Cabbie, Ocean, OLED Black, Light, High Contrast; colours, Line Selector
   Type and Line Separator only) rather than Rockbox's, marks the one in use,
   and stays open so several can be tried; "Other theme file…" opens
@@ -1063,8 +1104,29 @@ Anything new goes here in the same change that introduces it.</p>
   unrated ones with Play Unrated off. The playlist isn't changed, and a
   track picked from a list still plays. The playing screen shows the filter
   under "3 of 12", and its <em>Next:</em> line skips filtered tracks. The Rater
-  layout's Skip Rated Tracks takes precedence while it's on (previous then
+  layout's Skip Rated Tracks (in Native, Rating Mode's) takes precedence while it's on (previous then
   isn't filtered, so you can go back and rate a track again).</li>
+<li><strong>Headphone Unplug.</strong> Rockbox has these two settings only on players that detect headphones,
+  so its settings list for Folkbox's build lacks them. Folkbox adds them under Rockbox's names
+  (<code>pause on headphone unplug</code>, <code>disable autoresume if phones not present</code>), after Cuesheet
+  Support rather than in a Headphone Unplug submenu, with English titles only. Any output
+  that isn't the phone's speaker counts as headphones: wired, USB and Bluetooth. Pause on
+  Headphone Unplug defaults to Pause (Rockbox: Off), since on a phone the speaker would
+  take over.</li>
+<li><strong>Play When Bluetooth Connects.</strong> A Folkbox addition after the Headphone Unplug settings
+  (Off, Any Device, This Device; English titles only): playback starts about 1.5 s after a
+  Bluetooth output connects, if Folkbox is paused with a playlist. This Device keeps the
+  device's name in Folkbox's preferences, not in <code>config.cfg</code>. Only while Folkbox runs; it
+  doesn't start Folkbox.</li>
+<li><strong>Sound Settings per Output.</strong> A Folkbox addition (off by default) after Timestretch in
+  Sound Settings: Rockbox keeps one set of sound settings. When it's on, Folkbox keeps a set
+  for each kind of output (speaker, wired, Bluetooth, USB; HDMI and line out count as wired,
+  anything else as the speaker), each an ordinary Rockbox <code>.cfg</code> (<code>sound-&lt;output&gt;.cfg</code>
+  beside <code>config.cfg</code>) holding Save Sound Settings' settings and the EQ. Changes go into
+  the set in use, and a change of output loads its set (a new output starts from the
+  settings in use) with a splash naming it. Volume and Channel Configuration aren't in the
+  sets. All Bluetooth devices share one set. The output is noticed only while the player
+  runs. English titles only.</li>
 <li><strong>Headset Multi-Press Time.</strong> A Folkbox addition at the end of Playback
   Settings. The headset button (KEYCODE_HEADSETHOOK or MEDIA_PLAY_PAUSE)
   plays/pauses with one press, skips to the next track with two and the
@@ -1083,6 +1145,15 @@ Anything new goes here in the same change that introduces it.</p>
   Folkbox does what the clean shutdown does to playback: stop (with the stop
   fade), save the resume point and end the playback service, which removes
   the notification. The app's screen, if open, stays.</li>
+<li><strong>Sleep Timer Fade-Out.</strong> Folkbox's own setting, after Restart Sleep Timer on Keypress (off by
+  default). Over the timer's last 10 s, 30 s or minute the output falls evenly to −60 dB, then
+  the timer stops playback as Rockbox's does. Rockbox's timer stops without a fade (apart from
+  Fade on Stop/Pause).</li>
+<li><strong>End of this track.</strong> Native's Sleep sheet can pause playback when the playing track ends,
+  as Single Mode: Track would, once. Rockbox has no such choice, and Classic doesn't offer it.
+  It replaces a running sleep timer, and starting the timer turns it off. Chosen in a track's
+  last seconds, after the next track is already decoded, the next track's first moment (up to
+  a fraction of a second, longer with crossfade) is heard before the pause.</li>
 <li><strong>Boot.</strong> What Rockbox does at boot (the "Started" line in the playback
   log, Start Sleep Timer on Boot) happens once each time the app's process
   starts.</li>
@@ -1124,6 +1195,8 @@ Anything new goes here in the same change that introduces it.</p>
   music folder, not <code>/Playlists</code> at the root of the storage. Android only
   grants Folkbox the folder you picked. Absolute paths in playlist files are
   still storage paths (<code>/Music/...</code>), as in Rockbox.</li>
+<li><strong>"Inserted N tracks".</strong> Adding to a playlist shows the count when it is done,
+  without Rockbox's "(OFF to abort)": there is no progress to cancel.</li>
 <li><strong>Write access.</strong> Saving or adding to a playlist needs write permission for
   the music folder. A folder picked before playlists existed was granted
   read-only, so you have to pick it again (General Settings › Database ›
@@ -1277,7 +1350,27 @@ Anything new goes here in the same change that introduces it.</p>
   (and any other file a <code>%include</code> names) are looked for at the top of the
   music folder, by file name only, not in <code>/.rockbox/</code>. They are read the
   first time the Database is opened after Folkbox starts (Rockbox: at boot),
-  and again by a <code>%reload</code> entry.</li>
+  and again by a <code>%reload</code> entry, or after Native's smart playlist editor
+  saves.</li>
+<li><strong>Smart playlist editor.</strong> Rockbox has no editor for its database menus.
+  Native's Smart chip writes each smart playlist as an ordinary entry in
+  the <code>custom</code> menu of <code>tagnavi_custom.config</code>, inside a block marked with
+  <code># &gt;&gt;&gt; Folkbox smart playlists</code> comments, and reads that block back to
+  list and edit them; lines outside it are kept. The form covers a subset of
+  <code>tagnavi</code>: groups of rules joined by "or" (Rockbox's <code>&amp;</code> groups joined by
+  <code>|</code>), leave-out rules written negated into every group, Include Unrated
+  written as a copy of each rated group with <code>rating = "0"</code>, the fields and
+  tests the manual lists, lengths as <code>length</code> in milliseconds, and an order
+  made with <code>%format</code> (a number padded and <code>%strip</code>ped, or a text field first
+  in the line; descending is <code>%sort = "inverse"</code>). A comment line
+  (<code># folkbox "Name" exclude N unrated</code>) records which clauses are
+  leave-outs, because the condition alone doesn't say. The editor refuses
+  more than Rockbox's 32 clauses an entry. Older blocks' <code>lm</code> (whole
+  minutes) rules still read back.
+  Rockbox has no date rules, so neither does the editor. Its random order is
+  written as a Shuffle Songs entry (<code>~&gt;</code>); with a limit, Native picks that
+  many tracks at random from all that match, while Classic (like Rockbox)
+  shuffles the first ones by artist and title.</li>
 <li><strong>Export and Import Modifications.</strong> <code>database_changelog.txt</code> is written
   to and read from the top of the music folder, not Rockbox's database
   directory. Its file names are storage paths (<code>/Music/...</code>), so a changelog
@@ -1308,12 +1401,17 @@ Anything new goes here in the same change that introduces it.</p>
   dimmed, rather than with "Inactive Colour". UTF-16 lyrics files are read
   but not rewritten as UTF-8. Not ported yet: the Timetag Editor (so the
   Time Offset isn't saved into the file), Playback Control, Show Statusbar,
-  Inactive Colour.</li>
+  Inactive Colour. With Online Info on, a track with no lyrics file and no
+  lyrics tag gets lyrics from LRCLIB (see Online Info).</li>
 <li><strong>Last.fm Logger.</strong> <code>.scrobbler.log</code> goes at the top of the music folder
   (Rockbox: the top of the player's disk), and the playback logs it reads
   are Folkbox's own. Its <code>#CLIENT</code> line names Folkbox and its version. View
   log shows the playback log as a plain list rather than through the
-  separate lastfm_scrobbler_viewer plugin.</li>
+  separate lastfm_scrobbler_viewer plugin. With Remove Duplicates on
+  Resume Playback, only the copy right after a play (or one overlapping it in
+  time) counts as a resume. In Rockbox, once one copy follows right after,
+  every later copy of that track counts too, so a resumed track played again
+  hours later is dropped; Folkbox keeps that later play.</li>
 <li><strong>Alarm Clock.</strong> It counts down only while its screen is showing, so it
   keeps the phone's screen on while it waits (a Rockbox player sits in the
   plugin the same way). If the screen is turned off, Android may stop the
@@ -1726,7 +1824,9 @@ Anything new goes here in the same change that introduces it.</p>
   so taps elsewhere along the edge still reach the list. While dragging, a
   bubble shows the first letter of the top line in Files, the Database's
   value lists and the Playlist Catalogue (digits as #), and the line
-  number elsewhere. Rockbox's scroll bar only shows position.</li>
+  number elsewhere. The same bubble shows the selected line's letter while
+  the click wheel is turned fast (accelerating), even with the scroll bar
+  off. Rockbox's scroll bar only shows position, and it has no such bubble.</li>
 <li><strong>Main menu.</strong> It has Rockbox's order and Settings &gt; Main Menu
   customisation (a port of the main_menu_config plugin), but only the items
   Folkbox has: no Recording or FM Radio. Folkbox doesn't use the Rockbox name
@@ -1742,7 +1842,8 @@ Anything new goes here in the same change that introduces it.</p>
   Rockbox.</li>
 <li><strong>About screen links.</strong> About Folkbox has two lines Rockbox's doesn't: Website
   (folkbox.greenjon.com) and Donate (the maintainer's PayPal page). Each opens
-  the link in the browser; nothing else in Folkbox goes online.</li>
+  the link in the browser. Apart from Online Info (below), which is off by
+  default, nothing else in Folkbox goes online.</li>
 <li><strong>Quick Screen.</strong> It shows Rockbox's four configurable items and uses
   Rockbox's touchscreen rule (a tap in the top, left, right or bottom third
   changes that item; anywhere else leaves), drawn as text rather than with
@@ -1773,23 +1874,50 @@ player, settings and files are the same in both. Native differs from Rockbox in 
   keep Rockbox's names. Settings Folkbox doesn't use (those that are greyed out in Classic) are
   left out instead of shown dimmed. A setting that depends on another is shown under it. Some
   settings change at once with a switch or slider where Rockbox opens a list.</li>
-<li><strong>Native-only settings.</strong> Colours (wallpaper colours on Android 12 and later, or Folkbox's
-  green), Dark Mode, Pure Black and Colours From Album Art are Native's own; Classic ignores them.</li>
+<li><strong>Native-only settings.</strong> Colours (System: wallpaper colours on Android 12 and later; Album:
+  the playing cover's; Light or Dark: Folkbox green), Pure Black and Rating Mode are Native's
+  own; Classic ignores them.</li>
 <li><strong>Editors are Classic's.</strong> The equalizer, colour picker, font and language lists, plugins,
   shortcuts, playlist catalogue, Track Info and Add to Playlist open their Classic screens.</li>
 <li><strong>Library is built from the database.</strong> Albums, Artists, Songs, Genres, Composers, Years, Top
-  Rated and Most Played are lists Native makes from the database rather than Rockbox's
+  Rated, Unrated (every track with no rating, in album order) and Most Played are lists Native makes from the database rather than Rockbox's
   <code>tagnavi.config</code> views (Classic's Database keeps those). An album is grouped by album artist
   (or artist) and album name.</li>
 <li><strong>Search.</strong> Search looks through the database's songs, albums and artists and folder names
-  at once. Rockbox's database search asks for one tag at a time. Searching settings is in
+  at once (Any), or through one field chosen with a chip: artist, album, title, composer,
+  genre, year, folder or file path. Rockbox's database search asks for one tag at a time and
+  has no every-field search. Native's Year matches the start of the year, and Any shows at most
+  50 songs, 30 albums, 5 artists and 20 folders (one field: 500). Searching settings is in
   Settings; Search ends with a link to it.</li>
+<li><strong>Song rows.</strong> Native's own settings Songs: Second Line and Songs: Right Side choose what a
+  song row shows besides its title (Rockbox lists have no such setting; their database lines
+  come from <code>%format</code>). A one-field search's songs can be sorted by title, artist, album, year,
+  length, rating or play count, either way.</li>
+<li><strong>Track and group menus.</strong> Native's menus are bottom sheets of its own, not Rockbox's
+  context menu. The track menu has Play Now (the song alone replaces the queue), the star
+  rating, and Insert Shuffled, which Rockbox offers only for folders and playlists. Albums,
+  artists, folders, genres, composers, years and smart playlists have a group menu (Play,
+  Shuffle, Play Next, Add to Queue, Insert Shuffled, Add to Playlist, Go to Artist, Show in
+  Folder, Pin) where Rockbox's database lists have Playing Next and Add to Playlist. Play Next puts
+  the songs straight after the playing one and Add to Queue at the end (Rockbox's Play Next and
+  Play Last). A folder is always taken with its subfolders (Rockbox asks).</li>
 <li><strong>Now Playing.</strong> Repeat steps through Off, All and One; Shuffle and A-B repeat are set in
   Settings. Stars set the database rating (two Rockbox points a star). Lyrics show in place of
   the cover, found as the Lyrics plugin finds them; tapping a synced line seeks to it. Bookmark
-  makes a bookmark as Classic's context menu does.</li>
-<li><strong>Queue.</strong> Lines are moved by holding and dragging their handle and removed from their menu.
-  Saving opens Classic's Current Playlist menu.</li>
+  makes a bookmark as Classic's context menu does. With the controls beside the cover
+  (landscape), they scroll when they don't fit.</li>
+<li><strong>Rating Mode.</strong> Now Playing's Rate button (also <em>Settings › Playback › Ratings</em>, off by
+  default) swaps the stars for the Rater layout's keys, 1 to 5 stars and Undo; tapping the lit
+  key doesn't clear the rating. It is Native's version of the Classic Rater layout: Skip Rated
+  Tracks and Next Track After Rating apply in Native only while it's on, and each rating
+  exports <code>database_changelog.txt</code>. Classic still goes by its layout alone, so a Rater layout
+  left on in Classic doesn't skip tracks in Native, and Rating Mode doesn't in Classic. Rockbox
+  has neither.</li>
+<li><strong>Queue.</strong> Lines are moved by holding and dragging their handle, and removed by swiping them
+  left (with Undo for a few seconds) or from their menu. The playing track can't be removed.
+  Saving opens Classic's Current Playlist menu. Lines show their tracks' stars, and the ones
+  the rating filter will pass over (Minimum Stars, or Skip Rated in Rating Mode) are dimmed;
+  Rockbox's playlist viewer shows neither.</li>
 <li><strong>Pinned.</strong> Home's pins are Rockbox's shortcuts (<code>shortcuts.txt</code>). A setting shortcut opens
   Settings searching for that setting.</li>
 <li><strong>Languages.</strong> Native's own words (tabs, headings, buttons) are Folkbox text like the rest:
@@ -1804,6 +1932,26 @@ player, settings and files are the same in both. Native differs from Rockbox in 
 <li><strong>The player's questions</strong> (create a bookmark? which bookmark to resume?) are Material dialogs
   with the same answers as Rockbox's: "Don't resume" is the dialog's button instead of the first
   line of the list.</li>
+</ul>
+<h2 id="online-info">Online Info<a class="headerlink" href="#online-info" title="Permanent link">&para;</a></h2>
+<p>Rockbox never goes online. Folkbox has one setting that does, <strong>Online Info</strong> (the last item of
+the Folkbox menu; Settings › Library and files in Native), <strong>off by default</strong>. The <code>INTERNET</code>
+permission is in every build, because the F-Droid and GitHub APKs are the same build, but
+nothing is sent while the setting is off. The plan is in <code>docs/online-info-plan.md</code>.</p>
+<ul>
+<li><strong>Lyrics from LRCLIB.</strong> When lrcplayer's own search (lyrics files, then ID3 SYLT/USLT) finds
+  nothing, the LRC Player plugin and Native's lyrics pane ask lrclib.net by artist, title, album
+  and length, preferring timed lyrics. The answer is kept in Folkbox's storage, not written into
+  the music folder, so Rockbox on the same card won't see it. Online lyrics say "Lyrics from
+  LRCLIB".</li>
+<li><strong>Artist, album and song information.</strong> A screen Rockbox doesn't have: facts from MusicBrainz
+  and the introduction of the Wikipedia article (found through Wikidata, in Folkbox's language
+  or else English). Classic opens it from the While Playing context menu and from the file and
+  playlist viewer context menus, as an extra item shown only while the setting is on. Native
+  opens it from Now Playing, the track menu, and artist and album pages.</li>
+<li><strong>Caching.</strong> Answers are cached in the app's cache folder (<code>cache/online/</code>, left out of Android's
+  backups) for 30 days (misses for 7), at most 4 MB with the oldest dropped first, and cleared with
+  Clear Online Cache on the info screen. MusicBrainz is asked at most once a second.</li>
 </ul>
 
 

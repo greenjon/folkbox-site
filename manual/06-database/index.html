@@ -508,6 +508,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#smart-playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart playlists
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -759,6 +770,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#smart-playlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart playlists
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -861,6 +883,58 @@ Folkbox looks for them at the top of your music folder:</p>
 <p>Folkbox reads them the first time you open the Database after it starts.
 To see an edit without restarting Folkbox, add a menu entry such as
 <code>"Reload menus" -&gt; %reload</code> and pick it, as in Rockbox.</p>
+<h2 id="smart-playlists">Smart playlists<a class="headerlink" href="#smart-playlists" title="Permanent link">&para;</a></h2>
+<p>A smart playlist is a list of tracks picked by rules, such as "rating at
+least 4 stars and play count less than 3". In Native, open the Library's
+<strong>Smart</strong> chip and tap <strong>New smart playlist</strong>:</p>
+<ul>
+<li>Give it a <strong>name</strong>.</li>
+<li><strong>Include songs that match</strong> holds one or more groups. A song is in the
+  playlist when it passes every condition of at least one group, so two
+  groups mean "this or that". <strong>Add condition</strong> adds to a group, and <strong>Add
+  another group</strong> starts a new one.</li>
+<li>Each condition is a field, a test and a value. Text fields (title, artist,
+  album artist, album, genre, composer, file path) can be tested with <em>is</em>,
+  <em>is not</em>, <em>contains</em>, <em>does not contain</em>, <em>starts with</em>, <em>does not start
+  with</em>, <em>ends with</em>, <em>does not end with</em>, <em>is one of</em> and <em>is not one of</em>
+  (values separated by <code>|</code>, such as <code>Folk|Jazz</code>). Number fields (rating in
+  stars, play count, autoscore, year, bitrate, scans since added) can be
+  tested with <em>is</em>, <em>is not</em>, <em>more than</em>, <em>at least</em>, <em>less than</em> and <em>at
+  most</em>. Length takes minutes and seconds, such as <code>3:30</code>. For one file
+  type, use "file path ends with <code>.flac</code>".</li>
+<li>When a group has a rating condition, <strong>Include unrated songs</strong> lets in
+  songs with no rating too, as long as they pass the group's other
+  conditions.</li>
+<li><strong>Leave out songs that match any of these</strong> takes out songs that pass any
+  one of its rules, whichever group let them in.</li>
+<li><strong>Order</strong> sorts by a field (artist, album artist, album, title, genre,
+  composer, year, length, rating, play count, autoscore, last played, when
+  added) in either direction, or <strong>Random</strong>. <strong>Limit</strong> keeps only the first
+  so many tracks. With <strong>Random</strong>, the limit picks that many tracks at
+  random from everything that matches, drawn again each time you open the
+  playlist.</li>
+</ul>
+<p>Rockbox allows 32 rules in one entry, counting each "or". Leave-out rules
+count once per group, and <em>Include unrated songs</em> repeats each group that
+has a rating, so the editor shows a warning and won't save past 32.</p>
+<p>The editor shows how many songs match as you go. A smart playlist's page has
+<strong>Play</strong> and <strong>Shuffle</strong>, <strong>Edit</strong>, and the save button, which writes the
+tracks as they are now to an ordinary playlist.</p>
+<p>Smart playlists are saved as ordinary database menu entries in
+<code>tagnavi_custom.config</code> at the top of your music folder, so Classic's
+<strong>Database › Custom menu</strong> lists them too, and so does a Rockbox player that
+has the same file in <code>/.rockbox/</code>. Folkbox only changes the lines between
+<code># &gt;&gt;&gt; Folkbox smart playlists</code> and <code># &lt;&lt;&lt; Folkbox smart playlists</code>; menus you
+wrote yourself in the same file are kept. Edit smart playlists in Folkbox,
+because changes made by hand inside those lines are lost at the next save.</p>
+<p>Rockbox's database has no dates, so there are no rules such as "played in the
+last month": <em>recently played</em> is an order, and <em>scans since added</em> counts
+database updates, not days. A random smart playlist is written as Rockbox's
+<em>Shuffle Songs</em> kind of entry, so picking it in Classic's Custom menu plays
+it shuffled at once; there the limit takes the first tracks by artist and
+title before shuffling, as in Rockbox.
+If you use your own <code>tagnavi_user.config</code>, it needs
+<code>%include "/.rockbox/tagnavi_custom.config"</code> for Classic to show them.</p>
 
 
 
